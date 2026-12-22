@@ -1,0 +1,12 @@
+{
+  "name": "dvalin",
+  "description": "Dvalin: a 3D print archive plugin for Claude Code.",
+  "owner": { "name": "underscorekadji" },
+  "plugins": [
+    {
+      "name": "dvalin",
+      "source": "./",
+      "description": "A git-backed 3D print archive for Bambu Lab printers, with Autodesk Fusion modeling help, FDM design defaults and a print log."
+    }
+  ]
+}

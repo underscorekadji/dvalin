@@ -1,0 +1,11 @@
+# 3D print archive
+
+Personal 3D printing projects, designed in Autodesk Fusion and printed on a Bambu Lab printer. Managed with the Dvalin plugin for Claude Code.
+
+## Layout
+
+- `projects/<slug>/`: one folder per project, with `README.md`, `LOG.md`, `cad/`, `exports/`, `slicer/` and `images/`.
+- `docs/printer.md`: printer profile and calibrated tolerances.
+- `CLAUDE.md`: working guide for Claude.
+
+In Claude Code, type `/dvalin:new` to start a project and `/dvalin:log` to record a print.

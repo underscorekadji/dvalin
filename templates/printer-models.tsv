@@ -1,0 +1,12 @@
+model	build_volume	enclosure	nozzles	stock_nozzle	default_ams	source_date
+A1 mini	180x180x180	open	1	stainless steel	AMS lite	2026-12-21
+A1	256x256x256	open	1	stainless steel	AMS lite	2026-12-21
+A2L	330x320x325	open	1	stainless steel	AMS lite	2026-12-21
+P1P	256x256x256	open	1	stainless steel	AMS	2026-12-21
+P1S	256x256x256	enclosed	1	stainless steel	AMS	2026-12-21
+P2S	256x256x256	enclosed	1	hardened steel	AMS 2 Pro	2026-12-21
+X1C	256x256x256	enclosed	1	hardened steel	AMS	2026-12-21
+X2D	256x256x260	enclosed	2	hardened steel	AMS 2 Pro	2026-12-21
+H2D	350x320x325	enclosed	2	hardened steel	AMS 2 Pro	2026-12-21
+H2S	340x320x340	enclosed	1	hardened steel	AMS 2 Pro	2026-12-21
+H2C	330x320x325	enclosed	2	hardened steel	AMS 2 Pro	2026-12-21

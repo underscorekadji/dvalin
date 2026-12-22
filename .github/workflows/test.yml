@@ -1,0 +1,38 @@
+name: test
+on:
+  push:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tool versions (bash, and the perl the scripts resolve through lib.sh)
+        run: |
+          /bin/bash --version | head -1
+          /bin/bash -c '. scripts/lib.sh && echo "perl used by the scripts: $PERL" && "$PERL" -e "print \"perl \$^V (\$^O)\n\""'
+      - name: Tests
+        run: /bin/bash tests/run.sh
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Windows checkout settings (CRLF, as on a user's machine)
+        run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+        with:
+          path: "dvalin src"
+      - name: Tool versions (bash, perl on PATH, and the perl the scripts resolve through lib.sh)
+        working-directory: dvalin src
+        run: |
+          bash --version | head -1
+          perl -v | head -2
+          bash -c '. scripts/lib.sh && echo "perl used by the scripts: $PERL" && "$PERL" -e "print \"perl \$^V (\$^O)\n\""'
+      - name: Tests
+        working-directory: dvalin src
+        run: bash tests/run.sh

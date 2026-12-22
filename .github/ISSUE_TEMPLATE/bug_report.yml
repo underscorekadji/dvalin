@@ -1,0 +1,105 @@
+name: Bug report
+description: Something in Dvalin did not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying Dvalin. To reproduce a problem we need every field marked with a red asterisk:
+        the steps, what happened, what you expected, the Dvalin and Claude Code versions, your OS and
+        the permission mode. For setup problems, also paste the report that
+        `/dvalin:setup` prints when you run it again.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The command or setup step, and what you typed or answered. One step per line.
+      placeholder: |
+        1. /dvalin:setup
+        2. Answered ~/print-archive for the folder
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The message you saw, or what Claude did. Copy text rather than paraphrasing it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: dvalin-version
+    attributes:
+      label: Dvalin version
+      description: Run `claude plugin list` in a terminal and copy the Version line under dvalin@dvalin.
+      placeholder: "0.2.2"
+    validations:
+      required: true
+  - type: input
+    id: claude-code-version
+    attributes:
+      label: Claude Code version
+      description: Run `claude --version` in a terminal.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: OS version
+      placeholder: "macOS 27.2"
+  - type: dropdown
+    id: permission-mode
+    attributes:
+      label: Permission mode
+      description: The status line in Claude Code says "auto mode on" in auto mode.
+      options:
+        - auto
+        - manual
+        - Other or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: fusion
+    attributes:
+      label: Autodesk Fusion
+      options:
+        - Not installed
+        - Installed, not running
+        - Running, connected to Claude Code
+        - Running, not connected
+        - Not sure
+  - type: dropdown
+    id: sandbox
+    attributes:
+      label: Claude Code Bash sandbox (/sandbox)
+      options:
+        - "Off"
+        - "On"
+        - Not sure
+  - type: textarea
+    id: health
+    attributes:
+      label: Setup report (optional)
+      description: Run `/dvalin:setup` again and paste the report it prints.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Anything else (optional)
+      description: Other output, screenshots, or notes.

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="t d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+  <title id="t">Dvalin: what it is made of</title>
+  <desc id="d">You talk to Claude Code. Inside it, the Dvalin plugin brings three commands (setup, new, log), three background skills (workflow, fusion-modeling, fdm-defaults), checked scripts and templates, and an entry for Fusion's MCP server at 127.0.0.1. It works with Autodesk Fusion for the model and with your print archive, a git repository with Git LFS on your computer. You slice and print in Bambu Studio and save the slicer project into the archive. A GitHub backup of the archive is optional.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 L0 0 0 20" fill="none" stroke="#3d6fb6" stroke-width="0.5"/></pattern>
+    <marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e8f1ff"/></marker>
+    <marker id="start" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="#e8f1ff"/></marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="440" fill="#1f4e8c"/>
+  <rect x="0" y="0" width="900" height="440" fill="url(#grid)"/>
+  <rect x="6" y="6" width="888" height="428" fill="none" stroke="#e8f1ff"/>
+  <text x="24" y="32" fill="#e8f1ff" font-size="14" letter-spacing="2">DVALIN · ASSEMBLY</text>
+  <text x="876" y="32" fill="#9cc0ef" text-anchor="end">your archive lives on your computer</text>
+
+  <rect x="24" y="190" width="110" height="60" fill="none" stroke="#e8f1ff" stroke-width="1.2"/>
+  <text x="79" y="216" fill="#e8f1ff" text-anchor="middle">YOU</text>
+  <text x="79" y="234" fill="#9cc0ef" text-anchor="middle">chat · print</text>
+
+  <rect x="180" y="60" width="330" height="330" fill="none" stroke="#e8f1ff" stroke-width="1.2"/>
+  <text x="196" y="84" fill="#e8f1ff">CLAUDE CODE</text>
+  <rect x="200" y="100" width="290" height="272" fill="none" stroke="#e8f1ff" stroke-dasharray="6 4"/>
+  <text x="216" y="122" fill="#e8f1ff">DVALIN PLUGIN</text>
+  <text x="216" y="150" fill="#e8f1ff">commands</text>
+  <text x="236" y="170" fill="#9cc0ef">/dvalin:setup</text><text x="360" y="170" fill="#9cc0ef">guided setup</text>
+  <text x="236" y="188" fill="#9cc0ef">/dvalin:new</text><text x="360" y="188" fill="#9cc0ef">start a project</text>
+  <text x="236" y="206" fill="#9cc0ef">/dvalin:log</text><text x="360" y="206" fill="#9cc0ef">record a print</text>
+  <text x="216" y="236" fill="#e8f1ff">background skills</text>
+  <text x="236" y="256" fill="#9cc0ef">workflow · fusion-modeling</text>
+  <text x="236" y="274" fill="#9cc0ef">fdm-defaults</text>
+  <text x="216" y="304" fill="#e8f1ff">checked scripts + templates</text>
+  <text x="236" y="324" fill="#9cc0ef">bash · perl · no python / node</text>
+  <text x="216" y="352" fill="#e8f1ff">fusion MCP entry → 127.0.0.1</text>
+
+  <rect x="572" y="70" width="160" height="64" fill="none" stroke="#e8f1ff" stroke-width="1.2"/>
+  <text x="652" y="96" fill="#e8f1ff" text-anchor="middle">AUTODESK FUSION</text>
+  <text x="652" y="116" fill="#9cc0ef" text-anchor="middle">MCP server</text>
+
+  <rect x="572" y="190" width="160" height="110" fill="none" stroke="#e8f1ff" stroke-width="1.2"/>
+  <text x="652" y="214" fill="#e8f1ff" text-anchor="middle">PRINT ARCHIVE</text>
+  <text x="588" y="238" fill="#9cc0ef">git + Git LFS</text>
+  <text x="588" y="258" fill="#9cc0ef">projects/&lt;slug&gt;/</text>
+  <text x="588" y="278" fill="#9cc0ef">docs/printer.md</text>
+
+  <rect x="572" y="340" width="160" height="64" fill="none" stroke="#e8f1ff" stroke-width="1.2"/>
+  <text x="652" y="366" fill="#e8f1ff" text-anchor="middle">BAMBU STUDIO</text>
+  <text x="652" y="386" fill="#9cc0ef" text-anchor="middle">you slice · print</text>
+
+  <rect x="752" y="210" width="134" height="64" fill="none" stroke="#9cc0ef" stroke-dasharray="4 4"/>
+  <text x="819" y="236" fill="#9cc0ef" text-anchor="middle">GITHUB</text>
+  <text x="819" y="256" fill="#9cc0ef" text-anchor="middle">optional backup</text>
+
+  <g stroke="#e8f1ff" stroke-width="1.2" fill="none" marker-end="url(#end)" marker-start="url(#start)">
+    <path d="M134,220 H178"/>
+    <path d="M510,110 H570"/>
+    <path d="M510,245 H570"/>
+  </g>
+  <path d="M652,340 V302" stroke="#e8f1ff" stroke-width="1.2" fill="none" marker-end="url(#end)"/>
+  <path d="M732,242 H750" stroke="#9cc0ef" stroke-dasharray="4 4" fill="none" marker-end="url(#end)"/>
+  <text x="541" y="102" fill="#9cc0ef" text-anchor="middle" font-size="11">model</text>
+  <text x="541" y="237" fill="#9cc0ef" text-anchor="middle" font-size="11">files</text>
+  <text x="664" y="326" fill="#9cc0ef" font-size="11">.3mf</text>
+</svg>
