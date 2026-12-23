@@ -7,7 +7,7 @@ _src="${BASH_SOURCE[0]}"; case "$_src" in *\\*) _src="$(cygpath -u "$_src")";; e
 . "$DVALIN_ROOT/scripts/lib.sh"
 
 SK="$DVALIN_ROOT/skills"
-COMMANDS="setup new log migrate"
+COMMANDS="setup new record migrate"
 BACKGROUND="workflow fusion-modeling fdm-defaults"
 
 is_command() { case " $COMMANDS " in *" $1 "*) return 0;; esac; return 1; }
@@ -66,7 +66,7 @@ for f in "$SK"/*/SKILL.md; do
   if [ "$d" = setup ] || [ "$d" = migrate ]; then
     assert_eq "$d: disable-model-invocation true" true "$(fm "$f" disable-model-invocation)"
   elif is_command "$d"; then
-    # new and log: Claude starts them from plain words; the user can still type them
+    # new and record: Claude starts them from plain words; the user can still type them
     dmi="$(fm "$f" disable-model-invocation 2>/dev/null)" || dmi=""
     assert_eq "$d: Claude may start it (no disable-model-invocation)" "" "$dmi"
     uinv="$(fm "$f" user-invocable 2>/dev/null)" || uinv=""
@@ -144,7 +144,7 @@ done
 # --- required content
 W="$SK/workflow/SKILL.md"; F="$SK/fusion-modeling/SKILL.md"; P="$SK/fusion-modeling/pitfalls.md"
 X="$SK/fusion-modeling/export_snippet.py"; D="$SK/fdm-defaults/SKILL.md"
-for s in 'dvalin.json' 'experience' '/dvalin:new' '/dvalin:log' 'kebab-case' '<slug>-vN' 'G-code' \
+for s in 'dvalin.json' 'experience' '/dvalin:new' '/dvalin:record' 'kebab-case' '<slug>-vN' 'G-code' \
          'cd "<archive>" && claude' 'Read projects/<slug>/README.md and continue' 'archive path' \
          'dvalin:fusion-modeling' 'dvalin:fdm-defaults'; do
   assert_grep "workflow mentions $s" "$s" "$W"
@@ -231,7 +231,7 @@ assert_grep "setup replaces ~ with the home value" 'Remember the `home` value.' 
 assert_grep "setup saves the materials list in one call" 'set-json init.printer.materials -' "$U"
 if grep -nF 'materials.<n>' "$U"; then bad "setup no longer saves materials.<n>.brand"
 else ok "setup no longer saves materials.<n>.brand"; fi
-for f in new log; do
+for f in new record; do
   assert_grep "$f: archive files are edited only with the Edit tool" 'are edited only with the Edit tool, never with python, perl, sed or a shell redirect.' "$SK/$f/SKILL.md"
 done
 # no read that exits 3 on a normal path: saved values and the pointer come from setup-status.sh
@@ -274,7 +274,7 @@ if grep -n 'get modules.remote' "$U"; then bad "setup's re-run reads the remote 
 else ok "setup's re-run reads the remote from health.sh, not config.sh get"; fi
 if grep -n 'commit -m ' "$U" | grep -v -- ' -- '; then bad "every setup commit is path-limited"
 else ok "every setup commit is path-limited"; fi
-for c in new log; do
+for c in new record; do
   assert_grep "$c sends a push without upstream to setup" 'has no upstream branch' "$SK/$c/SKILL.md"
 done
 # Homebrew: setup and install.md rely on health.sh's brew line, never on a check of their own
@@ -305,9 +305,9 @@ for s in 'Fusion MCP Server' '27182' '127.0.0.1' 'localhost' 'DVALIN_FUSION_URL'
   assert_grep "fusion-mcp.md mentions $s" "$s" "$SK/setup/fusion-mcp.md"
 done
 
-# --- new and log: command flags, exact permissions (no Fusion), the scripts they call
+# --- new and record: command flags, exact permissions (no Fusion), the scripts they call
 want_at2="$(printf '%s\n' 'Bash(bash "${CLAUDE_PLUGIN_ROOT}/scripts/*)' 'Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/*)' "Bash(bash '\${CLAUDE_PLUGIN_ROOT}/scripts/*)")"
-for c in new log; do
+for c in new record; do
   C="$SK/$c/SKILL.md"
   assert_file "$c skill exists" "$C"
   assert_eq "$c: allowed-tools is exactly ALLOWED_TOOLS_PATTERN" "$want_at2" "$(fm "$C" allowed-tools 2>/dev/null)"
@@ -328,13 +328,13 @@ for s in 'new-project.sh' "<<'EOF'" 'kebab-case' 'cd "<archive>" && claude' \
          'Read projects/<slug>/README.md and continue' 'Brief' 'Requirements' 'mating parts'; do
   assert_grep "new mentions $s" "$s" "$N"
 done
-L="$SK/log/SKILL.md"
+L="$SK/record/SKILL.md"
 for s in '**Changed:**' '**Print:**' '**Result:**' '**Next:**' '## vN — YYYY-MM-DD' 'status' \
          'Calibrated tolerances' 'docs/printer.md' \
          '| Fit | Material | Nozzle | Layer | Walls | Orientation | Nominal | Clearance | Result | Date |' \
          'bash "${CLAUDE_PLUGIN_ROOT}/scripts/config.sh" --archive --root' 'modules.remote' \
          "git -C '<archive>' add" 'v10' "git -C '<archive>' diff README.md" '10 MB' 'worked:' 'failed:'; do
-  assert_grep "log mentions $s" "$s" "$L"
+  assert_grep "record mentions $s" "$s" "$L"
 done
 # new offers a commit (slug-only message, explicit paths) and a push gated on modules.remote
 for s in "git -C '<archive>' add 'projects/<slug>' README.md" "commit -m 'new: <slug>' --" \
@@ -342,13 +342,13 @@ for s in "git -C '<archive>' add 'projects/<slug>' README.md" "commit -m 'new: <
   assert_grep "new mentions $s" "$s" "$N"
 done
 # log: the slug passes the kebab check before any git call; commit messages single-quoted
-assert_grep "log mentions the slug check before git" 'Check the slug before any git command' "$L"
-assert_grep "log commit message in single quotes" "commit -m 'log: <slug> v3' --" "$L"
+assert_grep "record mentions the slug check before git" 'Check the slug before any git command' "$L"
+assert_grep "record commit message in single quotes" "commit -m 'record: <slug> v3' --" "$L"
 chk="$(grep -n 'Check the slug before any git command' "$L" | head -1 | cut -d: -f1)"
 git1="$(grep -n 'git -C ' "$L" | head -1 | cut -d: -f1)"
-if [ -n "$chk" ] && [ -n "$git1" ] && [ "$chk" -lt "$git1" ]; then ok "log states the slug check before its first git command"
-else bad "log states the slug check before its first git command (check line ${chk:-none}, first git line ${git1:-none})"; fi
-for c in new log; do
+if [ -n "$chk" ] && [ -n "$git1" ] && [ "$chk" -lt "$git1" ]; then ok "record states the slug check before its first git command"
+else bad "record states the slug check before its first git command (check line ${chk:-none}, first git line ${git1:-none})"; fi
+for c in new record; do
   if grep -n -- '-m "' "$SK/$c/SKILL.md"; then bad "$c: no double-quoted commit message"
   else ok "$c: no double-quoted commit message"; fi
 done
@@ -387,7 +387,7 @@ done
 assert_grep "project template nozzle cell is empty" '| Nozzle | |' "$DVALIN_ROOT/templates/project/README.md"
 # new quotes the slug; log states the Edit-tool rule once
 assert_grep "new quotes the slug" "--root '<archive>' '<slug>' <<'EOF'" "$N"
-assert_eq "log states the Edit-tool rule once" 1 "$(grep -c '^- .*Edit tool' "$L")"
+assert_eq "record states the Edit-tool rule once" 1 "$(grep -c '^- .*Edit tool' "$L")"
 
 # script-enforced rules the skill points to: the plain-blobs list and the single-quote refusal
 assert_grep "setup: plain-blobs repair takes every name from the line" 'with every name from the line, each in single quotes' "$U"
@@ -594,17 +594,17 @@ if find "$SK" -name '__pycache__' -o -name '*.pyc' | grep -q .; then bad "no Pyt
 else ok "no Python bytecode under skills/"; fi
 
 t_end
-# --- new and log are started by Claude from plain words; only setup is a typed command
+# --- new and record are started by Claude from plain words; only setup is a typed command
 assert_grep "new reads a plain-words description as well as <slug> \"<Title>\"" 'a description in plain words' "$SK/new/SKILL.md"
-assert_grep "log can be started without arguments from plain words" 'started from plain words' "$SK/log/SKILL.md"
+assert_grep "record can be started without arguments from plain words" 'started from plain words' "$SK/record/SKILL.md"
 for f in "$SK/workflow/SKILL.md" "$SK/setup/SKILL.md" "$SK/fusion-modeling/SKILL.md" "$DVALIN_ROOT/templates/archive/CLAUDE.md"; do
-  if grep -nE 'suggest `/dvalin:(new|log)|tell the user to type `/dvalin:(new|log)|to start your first project, type|the user types it|You can.t run that command yourself|record the result with `/dvalin:log`' "$f"; then
+  if grep -nE 'suggest `/dvalin:(new|log|record)|tell the user to type `/dvalin:(new|log|record)|to start your first project, type|the user types it|You can.t run that command yourself|record the result with `/dvalin:log`' "$f"; then
     bad "$(basename "$(dirname "$f")")/$(basename "$f"): no 'type /dvalin:new|log' instructions left"
   else ok "$(basename "$(dirname "$f")")/$(basename "$f"): no 'type /dvalin:new|log' instructions left"; fi
 done
 assert_grep "workflow starts the new skill itself" 'start the `dvalin:new` skill' "$SK/workflow/SKILL.md"
-assert_grep "workflow starts the log skill itself" 'start the `dvalin:log` skill' "$SK/workflow/SKILL.md"
-assert_grep "archive CLAUDE.md points to the new and log skills" 'use the `dvalin:new` and `dvalin:log` skills' "$DVALIN_ROOT/templates/archive/CLAUDE.md"
+assert_grep "workflow starts the record skill itself" 'start the `dvalin:record` skill' "$SK/workflow/SKILL.md"
+assert_grep "archive CLAUDE.md points to the new and record skills" 'use the `dvalin:new` and `dvalin:record` skills' "$DVALIN_ROOT/templates/archive/CLAUDE.md"
 for f in "$DVALIN_ROOT/templates/archive/README.md" "$DVALIN_ROOT/templates/archive/README-noindex.md"; do
   if grep -n 'type `/dvalin:new`' "$f"; then bad "$(basename "$f"): says to just tell Claude"; else ok "$(basename "$f"): says to just tell Claude"; fi
 done

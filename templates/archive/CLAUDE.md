@@ -14,7 +14,7 @@ This is a Dvalin archive: a Git + Git LFS repository of 3D printing projects, de
 - Ask for the real dimensions of mating parts. Never guess them.
 - In Fusion, drive dimensions through named user parameters, not hard-coded numbers.
 - Before modelling, load the skills `dvalin:workflow`, `dvalin:fusion-modeling` and `dvalin:fdm-defaults`.
-- To start a project or record a print result, use the `dvalin:new` and `dvalin:log` skills instead of doing that work by hand.
+- To start a project or record a print result, use the `dvalin:new` and `dvalin:record` skills instead of doing that work by hand.
 - Never commit G-code (`*.gcode`, `*.gcode.3mf`, `*.bgcode`); it is regenerated from `slicer/*.3mf`.
 
 ## Local notes

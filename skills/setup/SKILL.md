@@ -258,7 +258,7 @@ If the user wants it (`gh` from step 2 needed), go through these in order, each 
 
    If this last push fails, the backup exists but lacks this one commit: say so; the health check's `remote` line shows it until a later push.
 
-Say that the archive is now backed up on GitHub, and that `/dvalin:new` and `/dvalin:log` offer to push after each commit.
+Say that the archive is now backed up on GitHub, and that `/dvalin:new` and `/dvalin:record` offer to push after each commit.
 
 If the user doesn't want a backup, say `/dvalin:setup` can add it any time.
 

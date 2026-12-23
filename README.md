@@ -2,7 +2,7 @@
 
 Dvalin is a Claude Code plugin that turns Claude into an engineering partner for hobby 3D printing on Bambu Lab printers, with modeling in Autodesk Fusion.
 
-![Dvalin assembly: you talk to Claude Code; the Dvalin plugin inside it brings the /dvalin:setup command you type, the new and log skills Claude starts when you describe a part or a print result, three background skills, checked scripts and templates, and an entry for Fusion's MCP server at 127.0.0.1. It works with Autodesk Fusion and with your print archive (git and Git LFS on your computer); you slice and print in Bambu Studio; a GitHub backup is optional.](assets/dvalin-assembly.svg)
+![Dvalin assembly: you talk to Claude Code; the Dvalin plugin inside it brings the /dvalin:setup command you type, the new and record skills Claude starts when you describe a part or a print result, three background skills, checked scripts and templates, and an entry for Fusion's MCP server at 127.0.0.1. It works with Autodesk Fusion and with your print archive (git and Git LFS on your computer); you slice and print in Bambu Studio; a GitHub backup is optional.](assets/dvalin-assembly.svg)
 
 Every project, setting and print result lives in one git-backed print archive on your computer. Claude helps you write the brief, builds the model in Fusion with FDM design rules (clearances, holes, walls, overhangs), exports each version and keeps a short journal of every print. You don't need to know git or CAD to start: `/dvalin:setup` checks what is missing and walks you through it.
 
@@ -10,13 +10,13 @@ Named after Dvalin, the dwarf smith of Norse myth who taught the runes to the dw
 
 ## How it works
 
-![Dvalin project lifecycle: 1 brief: you describe the part; 2 model, built by Claude in Fusion; 3 export of version N as .f3d, .step and .stl; 4 you slice in Bambu Studio and print; 5 log: you say how the print went. If the part is not right yet, version N+1 starts at the model step and old versions stay.](assets/dvalin-lifecycle.svg)
+![Dvalin project lifecycle: 1 brief: you describe the part; 2 model, built by Claude in Fusion; 3 export of version N as .f3d, .step and .stl; 4 you slice in Bambu Studio and print; 5 record: you say how the print went. If the part is not right yet, version N+1 starts at the model step and old versions stay.](assets/dvalin-lifecycle.svg)
 
 1. **Brief.** Describe what you want to make. Claude starts a project folder and writes the brief and requirements with you, one question at a time.
 2. **Model.** Claude builds the part in Fusion through Fusion's MCP server, driven by named parameters and FDM defaults scaled to your nozzle and material.
 3. **Export.** Each meaningful change is exported as version N: `cad/<slug>-vN.f3d`, `exports/<slug>-vN.step` and `.stl`. Nothing is overwritten.
 4. **Slice and print.** You slice in Bambu Studio and save `slicer/<slug>-vN.3mf`.
-5. **Log.** Tell Claude how the print came out. It records what changed, the print settings, the result and what's next, then offers to commit.
+5. **Record.** Tell Claude how the print came out. It records what changed, the print settings, the result and what's next, then offers to commit.
 
 The archive is one folder per project:
 
@@ -97,7 +97,7 @@ For project work afterwards, start Claude Code inside the archive (`cd ~/print-a
 ## Commands
 
 - `/dvalin:setup`: guided setup of the archive, Fusion connection and printer profile; re-run as a health check. This is the one command you type.
-- **Starting a project** and **logging a print** need no command. Say what you want to make, or how a print came out, and Claude starts the right skill. Typing them works too: `/dvalin:new <slug> "<Title>"` and `/dvalin:log [slug]`.
+- **Starting a project** and **recording a print** need no command. Say what you want to make, or how a print came out, and Claude starts the right skill. Typing them works too: `/dvalin:new <slug> "<Title>"` and `/dvalin:record [slug]`.
 
 Three background skills load on their own when relevant: the project workflow and naming rules, Fusion modeling rules, and FDM design defaults. You don't call them.
 

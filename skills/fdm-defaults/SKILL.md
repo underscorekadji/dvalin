@@ -62,7 +62,7 @@ Say where each value comes from when you use it:
 - "sliding fit 0.25 mm per side, calibrated (PETG, 0.4 mm, 0.2 mm layers, 2026-03-14)";
 - "sliding fit 0.2 mm per side, default, uncalibrated for PETG / 0.4 mm".
 
-When a fit matters and no row matches, offer a small **test coupon** before the real part: a short plate with a peg and a few holes (or a slot and tabs) stepping the clearance, for example 0.1, 0.15, 0.2, 0.25 and 0.3 mm per side, each labelled. It is printed in the same material, nozzle, layer height and orientation as the real part. Model it with `dvalin:fusion-modeling`. When the user reports which step fitted, `/dvalin:log` records the result and offers to add a Calibrated tolerances row. Don't edit `docs/printer.md` by hand for that.
+When a fit matters and no row matches, offer a small **test coupon** before the real part: a short plate with a peg and a few holes (or a slot and tabs) stepping the clearance, for example 0.1, 0.15, 0.2, 0.25 and 0.3 mm per side, each labelled. It is printed in the same material, nozzle, layer height and orientation as the real part. Model it with `dvalin:fusion-modeling`. When the user reports which step fitted, `/dvalin:record` records the result and offers to add a Calibrated tolerances row. Don't edit `docs/printer.md` by hand for that.
 
 ## Worked examples (not rules)
 

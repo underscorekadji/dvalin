@@ -58,7 +58,7 @@ Read them from the arguments above:
 - **The slug rule** (the script's): lowercase kebab-case, only `a-z`, `0-9` and single hyphens, not starting or ending with a hyphen, e.g. `phone-stand` or `m3-knob-v2`. If the given slug breaks it (`Phone_Stand`, `--clip`), propose one from the title (e.g. title "Phone stand" → `phone-stand`) and use it only after the user confirms. A slug that breaks the rule never reaches a command line.
 - Show both back before creating anything: slug `<slug>`, title `<title>` exactly as it will be written. If the title came with escapes or quotes, this is where the user sees whether you read it right.
 
-**Busy session?** If this conversation has already done real work on a **different** project (modelling, a print diagnosis, a long discussion), plan a handoff: after step 3, write what this conversation already established about the new project into its Brief and Requirements (step 4, as far as known), then steps 5 and 6. Make sure the other project's state is written down too: if a print result is still unrecorded there, suggest `/dvalin:log` for it first.
+**Busy session?** If this conversation has already done real work on a **different** project (modelling, a print diagnosis, a long discussion), plan a handoff: after step 3, write what this conversation already established about the new project into its Brief and Requirements (step 4, as far as known), then steps 5 and 6. Make sure the other project's state is written down too: if a print result is still unrecorded there, suggest `/dvalin:record` for it first.
 
 ## Step 3: create the project
 

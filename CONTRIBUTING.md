@@ -28,7 +28,7 @@ Everything in the repository is in English: code, comments, docs, commit message
 
 **Skills** (`skills/<name>/SKILL.md`)
 
-- `disable-model-invocation: true` means only the user can start the skill: `setup`, which installs software and creates the archive. `new` and `log` have neither flag: Claude starts them when the user describes a part or a print result, and the user can also type them, so their descriptions say when to use them. `user-invocable: false` means a background skill Claude loads on its own (`workflow`, `fusion-modeling`, `fdm-defaults`).
+- `disable-model-invocation: true` means only the user can start the skill: `setup`, which installs software and creates the archive. `new` and `record` have neither flag: Claude starts them when the user describes a part or a print result, and the user can also type them, so their descriptions say when to use them. `user-invocable: false` means a background skill Claude loads on its own (`workflow`, `fusion-modeling`, `fdm-defaults`).
 - `allowed-tools` grants last only for the turn that invoked the skill. Don't rely on them later in a conversation.
 - Only Fusion's read tool is pre-approved. Tools that change a design or run a script in Fusion always go through the normal permission check.
 - Shipped text never names a command that doesn't exist yet.

@@ -113,4 +113,8 @@ assert_eq "both CI jobs have a time limit" "2" "$(grep -c 'timeout-minutes:' "$C
 assert_eq "the release job has a time limit" "1" "$(grep -c 'timeout-minutes:' "$REL")"
 assert_grep "CI writes the test result to the run summary" 'GITHUB_STEP_SUMMARY' "$CI"
 
+# the print-result skill is called record (LOG.md keeps its name)
+if git grep -n -E "dvalin:log|skills/log/|'log: <slug>" -- . ':!tests'; then bad "no dvalin:log left"; else ok "no dvalin:log left"; fi
+if grep -q ">5 RECORD<" assets/dvalin-lifecycle.svg; then ok "lifecycle step 5 is RECORD"; else bad "lifecycle step 5 is RECORD"; fi
+
 t_summary

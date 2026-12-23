@@ -31,7 +31,7 @@ The user keeps their 3D printing projects in a Dvalin archive: one git repositor
 2. **Model.** Load `dvalin:fusion-modeling` and `dvalin:fdm-defaults` first. Build in Fusion through user parameters, in small confirmed steps.
 3. **Export.** After each meaningful change, export through the export snippet in `dvalin:fusion-modeling`. It writes `cad/<slug>-vN.f3d`, `exports/<slug>-vN.step` and `exports/<slug>-vN.stl` (or per-part files), and never overwrites.
 4. **Slice.** The user slices in Bambu Studio and saves the project as `slicer/<slug>-vN.3mf`.
-5. **Print and log.** The user prints and tells you how it came out; you start the `dvalin:log` skill (the user can also type `/dvalin:log`). It adds the LOG entry (Changed / Print / Result / Next), updates the status, offers a Calibrated tolerances row when the print tested a fit, and offers to commit.
+5. **Print and record.** The user prints and tells you how it came out; you start the `dvalin:record` skill (the user can also type `/dvalin:record`). It adds the LOG entry (Changed / Print / Result / Next), updates the status, offers a Calibrated tolerances row when the print tested a fit, and offers to commit.
 
 A new version N starts whenever the geometry changes after an export. N matches the LOG entry that describes it. Old versions stay as they are.
 
@@ -40,7 +40,7 @@ A new version N starts whenever the geometry changes after an export. N matches 
 When the user, in plain words:
 
 - describes a new idea or part to make: start the `dvalin:new` skill with a proposed slug and title as its arguments (`<slug> "<Title>"`), and don't create folders yourself;
-- reports how a print went ("it fits", "the clip snapped", "warped at the corner"): first help diagnose it, then start the `dvalin:log` skill, and don't edit `LOG.md` or the status yourself;
+- reports how a print went ("it fits", "the clip snapped", "warped at the corner"): first help diagnose it, then start the `dvalin:record` skill, and don't edit `LOG.md` or the status yourself;
 - has setup or connection trouble (Fusion not reachable, git or LFS problems): suggest `/dvalin:setup`, which also works as a health check. Only the user can start it: they type it.
 
 These skills run checked scripts that keep the index, the template and the history consistent. Doing the same by hand drifts.

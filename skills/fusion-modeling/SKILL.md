@@ -79,4 +79,4 @@ File names follow the archive conventions (see `dvalin:workflow`):
 - multi-part versions: `exports/<slug>-vN-<part>.stl` and `exports/<slug>-vN-<part>.step`;
 - one `cad/<slug>-vN.f3d` per version.
 
-After a successful export, the next steps are the user's: slice in Bambu Studio and save the project as `slicer/<slug>-vN.3mf`, print, then say how it came out, so Claude records it with the `dvalin:log` skill.
+After a successful export, the next steps are the user's: slice in Bambu Studio and save the project as `slicer/<slug>-vN.3mf`, print, then say how it came out, so Claude records it with the `dvalin:record` skill.

@@ -1,5 +1,5 @@
 ---
-name: log
+name: record
 description: Record a 3D print result in a Dvalin project (a LOG entry, the project status, a calibrated fit when the print tested one), then offer to commit. Use when the user says how a printed version came out and it should go into the project history.
 argument-hint: "[slug]"
 allowed-tools:
@@ -8,13 +8,13 @@ allowed-tools:
   - Bash(bash '${CLAUDE_PLUGIN_ROOT}/scripts/*)
 ---
 
-# Log a print
+# Record a print
 
 The user printed a version of a project and wants to record how it went. This is where the project's history builds up, also for users who never use git themselves. Speak plainly, ask **one question at a time**, keep it short, and follow the user's language in the conversation. Files in the archive are written in English unless the user prefers otherwise.
 
 Arguments: $ARGUMENTS
 
-The user may type `/dvalin:log [slug]`, or Claude starts this skill when the user says how a print went. When it is started from plain words there may be no arguments: find the project as step 1 says, and don't ask again what the user already told in this conversation.
+The user may type `/dvalin:record [slug]`, or Claude starts this skill when the user says how a print went. When it is started from plain words there may be no arguments: find the project as step 1 says, and don't ask again what the user already told in this conversation.
 
 ## Rules
 
@@ -128,7 +128,7 @@ Only for a slug that passed the check in step 1; otherwise skip this step as des
 
    ```
    git -C '<archive>' add 'projects/<slug>/LOG.md' 'projects/<slug>/README.md' 'projects/<slug>/cad/<slug>-v3.f3d' 'docs/printer.md'
-   git -C '<archive>' commit -m 'log: <slug> v3' -- 'projects/<slug>/LOG.md' 'projects/<slug>/README.md' 'projects/<slug>/cad/<slug>-v3.f3d' 'docs/printer.md'
+   git -C '<archive>' commit -m 'record: <slug> v3' -- 'projects/<slug>/LOG.md' 'projects/<slug>/README.md' 'projects/<slug>/cad/<slug>-v3.f3d' 'docs/printer.md'
    ```
 
    The `--` path list makes the commit take only these files, even if something else was staged before. The message is in single quotes and uses only the checked slug and the version number, never free text. If the user declines, the edits stay saved and uncommitted.
