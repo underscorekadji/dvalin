@@ -136,7 +136,7 @@ Check it with `bash "${CLAUDE_PLUGIN_ROOT}/scripts/check-location.sh" '<path>'`,
 |---|---|
 | `new` | a new archive goes here. Confirm the real path |
 | `archive` | already a Dvalin archive (a second computer, a fresh clone, a deleted `~/.config`, a moved archive): run `health.sh --root`, then set the pointer as in **Re-run**, asking first if the `pointer` line says `valid` and names a different archive. Then continue as a re-run |
-| `old-style` | an older archive without `dvalin.json`. Say: "Adopting an existing archive arrives in the next version of Dvalin." Stop, or offer another path for a new archive |
+| `old-style` | an older archive without `dvalin.json`; Dvalin does not convert it. Say: "This folder already holds an older archive. Dvalin builds a new one in an empty folder; your old files stay where they are." Propose the sibling `<real path>-archive` (check it too), or ask for another path |
 | `other-content` | refuse to build the archive in it: it holds other files. Propose the sibling `<real path>-archive` (check it too). If the folder holds the user's models, say: "A later version of Dvalin adds `/dvalin:migrate`, which copies those models into the archive and leaves the originals untouched." |
 | `inside-repo` | it is inside another git repository: ask for another path |
 

@@ -610,4 +610,8 @@ for f in "$DVALIN_ROOT/templates/archive/README.md" "$DVALIN_ROOT/templates/arch
 done
 
 
+# adopt mode was dropped (issue #2): setup must not promise it
+if git grep -n -i "adopt" -- skills templates README.md CONTRIBUTING.md; then bad "no adopt promise left in shipped text"; else ok "no adopt promise left in shipped text"; fi
+assert_grep "setup: old-style archive gets a new archive elsewhere" "your old files stay where they are" "$U"
+
 t_summary
