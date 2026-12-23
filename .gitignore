@@ -1,3 +1,36 @@
+# macOS / Windows
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local Claude Code state
 .claude/settings.local.json
 .claude/worktrees/
+.claude/.cc-writes/
+
+# Local working notes of plugins used while developing Dvalin
 .superpowers/
+.remember/
+
+# Secrets and logs
+.env
+.env.*
+*.log
+
+# Models, slicer projects and G-code belong in a print archive, never in the
+# plugin repo (no Git LFS here, and they may be someone's private designs)
+*.stl
+*.3mf
+*.f3d
+*.step
+*.stp
+*.obj
+*.gcode
+*.bgcode

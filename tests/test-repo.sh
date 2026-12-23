@@ -117,4 +117,10 @@ assert_grep "CI writes the test result to the run summary" 'GITHUB_STEP_SUMMARY'
 if git grep -n -E "dvalin:log|skills/log/|'log: <slug>" -- . ':!tests'; then bad "no dvalin:log left"; else ok "no dvalin:log left"; fi
 if grep -q ">5 RECORD<" assets/dvalin-lifecycle.svg; then ok "lifecycle step 5 is RECORD"; else bad "lifecycle step 5 is RECORD"; fi
 
+# .gitignore covers local state and stray model files, and ignores nothing tracked
+for p in .DS_Store Thumbs.db .vscode/ .idea/ .claude/settings.local.json .claude/worktrees/ .claude/.cc-writes/ .superpowers/ .remember/ .env "*.stl" "*.3mf" "*.f3d" "*.step" "*.gcode"; do
+  if grep -qxF -- "$p" .gitignore; then ok ".gitignore has $p"; else bad ".gitignore has $p"; fi
+done
+if [ -n "$(git ls-files -ci --exclude-standard)" ]; then bad "no tracked file is ignored: $(git ls-files -ci --exclude-standard | tr "\n" " ")"; else ok "no tracked file is ignored"; fi
+
 t_summary
