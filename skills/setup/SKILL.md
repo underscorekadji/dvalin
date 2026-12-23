@@ -276,10 +276,10 @@ If it fails, go through the troubleshooting in fusion-mcp.md. It is **not fatal*
 
 In 6–8 lines, using the user's own printer model and AMS, explain the loop:
 
-1. `/dvalin:new` makes a project folder and walks through the brief and requirements.
+1. Describing something new to make starts a project: Claude makes its folder and walks through the brief and requirements.
 2. You model it together in Fusion, with named parameters the user can tweak.
 3. Exports land in `projects/<slug>/exports/`; the user slices them in Bambu Studio for their printer and saves the `.3mf` in `slicer/`.
-4. After printing, `/dvalin:log` records what changed, how it printed and what's next, and commits it.
+4. After printing, the user says how it came out; Claude records what changed, how it printed and what's next, and commits it.
 5. Fit test results go into `docs/printer.md`, so the next design uses the user's real tolerances.
 
-If the session runs outside the archive, recommend `cd "<archive>" && claude` for project work. End with: to start your first project, type `/dvalin:new <slug> "<Title>"`, e.g. `/dvalin:new phone-stand "Phone stand"`. You can't run that command yourself; the user types it.
+If the session runs outside the archive, recommend `cd "<archive>" && claude` for project work. End with: to start the first project, describe it in plain words, e.g. "I need a stand for my phone on the desk", and Claude starts it (typing `/dvalin:new phone-stand "Phone stand"` works too).

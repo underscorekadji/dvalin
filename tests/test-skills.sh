@@ -63,8 +63,15 @@ for f in "$SK"/*/SKILL.md; do
     *': '*|*' #'*|[\>\|\&\*\!\%\@\`\{\[]*) bad "$d: description is a plain scalar (no ': ' or ' #')";;
     *) ok "$d: description is a plain scalar";;
   esac
-  if is_command "$d"; then
+  if [ "$d" = setup ] || [ "$d" = migrate ]; then
     assert_eq "$d: disable-model-invocation true" true "$(fm "$f" disable-model-invocation)"
+  elif is_command "$d"; then
+    # new and log: Claude starts them from plain words; the user can still type them
+    dmi="$(fm "$f" disable-model-invocation 2>/dev/null)" || dmi=""
+    assert_eq "$d: Claude may start it (no disable-model-invocation)" "" "$dmi"
+    uinv="$(fm "$f" user-invocable 2>/dev/null)" || uinv=""
+    if [ "$uinv" = false ]; then bad "$d: the user can still type it"; else ok "$d: the user can still type it"; fi
+    case "$(fm "$f" description)" in *"Use when"*) ok "$d: description says when to use it";; *) bad "$d: description says when to use it";; esac
   else
     assert_eq "$d: user-invocable false" false "$(fm "$f" user-invocable)"
   fi
@@ -245,7 +252,7 @@ assert_grep "setup: no state writes after the archive exists" 'steps 5 and 6 nev
 for s in '${CLAUDE_SKILL_DIR}/install.md' '${CLAUDE_SKILL_DIR}/fusion-mcp.md' 'printer-models.tsv' \
          "<<'EOF'" '--pointer set' '--state clear' 'old-style' 'other-content' 'inside-repo' 'cloud=yes' \
          '/dvalin:migrate' '/add-dir' '/reload-plugins' '/mcp' '{"queryType":"document","operation":"open"}' \
-         'sandbox.filesystem.allowWrite' 'not a backup' '(verify)' '/dvalin:new <slug>' \
+         'sandbox.filesystem.allowWrite' 'not a backup' '(verify)' 'describe it in plain words' \
          "git -C '<archive>' add dvalin.json CLAUDE.md README.md .gitattributes .gitignore docs projects"; do
   assert_grep "setup mentions $s" "$s" "$U"
 done
@@ -303,7 +310,6 @@ want_at2="$(printf '%s\n' 'Bash(bash "${CLAUDE_PLUGIN_ROOT}/scripts/*)' 'Bash(ba
 for c in new log; do
   C="$SK/$c/SKILL.md"
   assert_file "$c skill exists" "$C"
-  assert_eq "$c: disable-model-invocation true" true "$(fm "$C" disable-model-invocation 2>/dev/null)"
   assert_eq "$c: allowed-tools is exactly ALLOWED_TOOLS_PATTERN" "$want_at2" "$(fm "$C" allowed-tools 2>/dev/null)"
   ah="$(fm "$C" argument-hint 2>/dev/null)" || ah=""
   if [ -n "$ah" ]; then ok "$c: has an argument-hint"; else bad "$c: has an argument-hint"; fi
@@ -588,4 +594,20 @@ if find "$SK" -name '__pycache__' -o -name '*.pyc' | grep -q .; then bad "no Pyt
 else ok "no Python bytecode under skills/"; fi
 
 t_end
+# --- new and log are started by Claude from plain words; only setup is a typed command
+assert_grep "new reads a plain-words description as well as <slug> \"<Title>\"" 'a description in plain words' "$SK/new/SKILL.md"
+assert_grep "log can be started without arguments from plain words" 'started from plain words' "$SK/log/SKILL.md"
+for f in "$SK/workflow/SKILL.md" "$SK/setup/SKILL.md" "$SK/fusion-modeling/SKILL.md" "$DVALIN_ROOT/templates/archive/CLAUDE.md"; do
+  if grep -nE 'suggest `/dvalin:(new|log)|tell the user to type `/dvalin:(new|log)|to start your first project, type|the user types it|You can.t run that command yourself|record the result with `/dvalin:log`' "$f"; then
+    bad "$(basename "$(dirname "$f")")/$(basename "$f"): no 'type /dvalin:new|log' instructions left"
+  else ok "$(basename "$(dirname "$f")")/$(basename "$f"): no 'type /dvalin:new|log' instructions left"; fi
+done
+assert_grep "workflow starts the new skill itself" 'start the `dvalin:new` skill' "$SK/workflow/SKILL.md"
+assert_grep "workflow starts the log skill itself" 'start the `dvalin:log` skill' "$SK/workflow/SKILL.md"
+assert_grep "archive CLAUDE.md points to the new and log skills" 'use the `dvalin:new` and `dvalin:log` skills' "$DVALIN_ROOT/templates/archive/CLAUDE.md"
+for f in "$DVALIN_ROOT/templates/archive/README.md" "$DVALIN_ROOT/templates/archive/README-noindex.md"; do
+  if grep -n 'type `/dvalin:new`' "$f"; then bad "$(basename "$f"): says to just tell Claude"; else ok "$(basename "$f"): says to just tell Claude"; fi
+done
+
+
 t_summary

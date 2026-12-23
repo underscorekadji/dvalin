@@ -27,23 +27,23 @@ The user keeps their 3D printing projects in a Dvalin archive: one git repositor
 
 ## The loop
 
-1. **Brief.** A new idea becomes a project with `/dvalin:new`. The user types it; it creates the folder from the template and walks through the Brief and Requirements in the project's `README.md`.
+1. **Brief.** A new idea becomes a project through the `dvalin:new` skill: you start it when the user describes something new to make (the user can also type `/dvalin:new`). It creates the folder from the template and walks through the Brief and Requirements in the project's `README.md`.
 2. **Model.** Load `dvalin:fusion-modeling` and `dvalin:fdm-defaults` first. Build in Fusion through user parameters, in small confirmed steps.
 3. **Export.** After each meaningful change, export through the export snippet in `dvalin:fusion-modeling`. It writes `cad/<slug>-vN.f3d`, `exports/<slug>-vN.step` and `exports/<slug>-vN.stl` (or per-part files), and never overwrites.
 4. **Slice.** The user slices in Bambu Studio and saves the project as `slicer/<slug>-vN.3mf`.
-5. **Print and log.** The user prints, then records the result with `/dvalin:log`. It adds the LOG entry (Changed / Print / Result / Next), updates the status, offers a Calibrated tolerances row when the print tested a fit, and offers to commit.
+5. **Print and log.** The user prints and tells you how it came out; you start the `dvalin:log` skill (the user can also type `/dvalin:log`). It adds the LOG entry (Changed / Print / Result / Next), updates the status, offers a Calibrated tolerances row when the print tested a fit, and offers to commit.
 
 A new version N starts whenever the geometry changes after an export. N matches the LOG entry that describes it. Old versions stay as they are.
 
-## Name the command, don't do it by hand
+## Start the skill, don't do it by hand
 
 When the user, in plain words:
 
-- describes a new idea or part to make: suggest `/dvalin:new <slug> "<Title>"` with a proposed slug, and don't create folders yourself;
-- reports how a print went ("it fits", "the clip snapped", "warped at the corner"): first help diagnose it, then suggest `/dvalin:log`, and don't edit `LOG.md` or the status yourself;
-- has setup or connection trouble (Fusion not reachable, git or LFS problems): suggest `/dvalin:setup`, which also works as a health check.
+- describes a new idea or part to make: start the `dvalin:new` skill with a proposed slug and title as its arguments (`<slug> "<Title>"`), and don't create folders yourself;
+- reports how a print went ("it fits", "the clip snapped", "warped at the corner"): first help diagnose it, then start the `dvalin:log` skill, and don't edit `LOG.md` or the status yourself;
+- has setup or connection trouble (Fusion not reachable, git or LFS problems): suggest `/dvalin:setup`, which also works as a health check. Only the user can start it: they type it.
 
-These commands run checked scripts that keep the index, the template and the history consistent. Doing the same by hand drifts.
+These skills run checked scripts that keep the index, the template and the history consistent. Doing the same by hand drifts.
 
 ## Conventions
 
@@ -73,4 +73,4 @@ Long sessions mix projects and fill the context. When the user starts on a **dif
 
 3. Print the line to paste as the first message there, with the real slug: `Read projects/<slug>/README.md and continue`
 
-The user can decline and stay. For a brand-new project, `/dvalin:new` does the same handoff itself.
+The user can decline and stay. For a brand-new project, the `dvalin:new` skill does the same handoff itself.

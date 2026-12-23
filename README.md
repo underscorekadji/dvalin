@@ -2,7 +2,7 @@
 
 Dvalin is a Claude Code plugin that turns Claude into an engineering partner for hobby 3D printing on Bambu Lab printers, with modeling in Autodesk Fusion.
 
-![Dvalin assembly: you talk to Claude Code; the Dvalin plugin inside it brings the commands /dvalin:setup, /dvalin:new and /dvalin:log, three background skills, checked scripts and templates, and an entry for Fusion's MCP server at 127.0.0.1. It works with Autodesk Fusion and with your print archive (git and Git LFS on your computer); you slice and print in Bambu Studio; a GitHub backup is optional.](assets/dvalin-assembly.svg)
+![Dvalin assembly: you talk to Claude Code; the Dvalin plugin inside it brings the /dvalin:setup command you type, the new and log skills Claude starts when you describe a part or a print result, three background skills, checked scripts and templates, and an entry for Fusion's MCP server at 127.0.0.1. It works with Autodesk Fusion and with your print archive (git and Git LFS on your computer); you slice and print in Bambu Studio; a GitHub backup is optional.](assets/dvalin-assembly.svg)
 
 Every project, setting and print result lives in one git-backed print archive on your computer. Claude helps you write the brief, builds the model in Fusion with FDM design rules (clearances, holes, walls, overhangs), exports each version and keeps a short journal of every print. You don't need to know git or CAD to start: `/dvalin:setup` checks what is missing and walks you through it.
 
@@ -10,13 +10,13 @@ Named after Dvalin, the dwarf smith of Norse myth who taught the runes to the dw
 
 ## How it works
 
-![Dvalin project lifecycle: 1 brief with /dvalin:new; 2 model, built by Claude in Fusion; 3 export of version N as .f3d, .step and .stl; 4 you slice in Bambu Studio and print; 5 log the result with /dvalin:log. If the part is not right yet, version N+1 starts at the model step and old versions stay.](assets/dvalin-lifecycle.svg)
+![Dvalin project lifecycle: 1 brief: you describe the part; 2 model, built by Claude in Fusion; 3 export of version N as .f3d, .step and .stl; 4 you slice in Bambu Studio and print; 5 log: you say how the print went. If the part is not right yet, version N+1 starts at the model step and old versions stay.](assets/dvalin-lifecycle.svg)
 
-1. **Brief.** `/dvalin:new` creates a project folder and writes the brief and requirements with you, one question at a time.
+1. **Brief.** Describe what you want to make. Claude starts a project folder and writes the brief and requirements with you, one question at a time.
 2. **Model.** Claude builds the part in Fusion through Fusion's MCP server, driven by named parameters and FDM defaults scaled to your nozzle and material.
 3. **Export.** Each meaningful change is exported as version N: `cad/<slug>-vN.f3d`, `exports/<slug>-vN.step` and `.stl`. Nothing is overwritten.
 4. **Slice and print.** You slice in Bambu Studio and save `slicer/<slug>-vN.3mf`.
-5. **Log.** `/dvalin:log` records what changed, the print settings, the result and what's next, then offers to commit.
+5. **Log.** Tell Claude how the print came out. It records what changed, the print settings, the result and what's next, then offers to commit.
 
 The archive is one folder per project:
 
@@ -39,9 +39,11 @@ print-archive/
 An example, shortened:
 
 ```
-> /dvalin:new desk-clip "Desk clip"
-  Created projects/desk-clip. What should the clip hold, and where does it go?
-> A 6 mm USB cable on the edge of my desk. The desk top is 25 mm thick.
+> I need a clip that holds a USB cable on the edge of my desk.
+  I'll start a project: desk-clip, "Desk clip". OK?
+> Yes.
+  Created projects/desk-clip. How thick are the cable and the desk top?
+> The cable is 6 mm, the desk top 25 mm.
   Did you measure the desk with a caliper? I'll use the real number, not a guess.
 > Yes, 24.6 mm.
   Brief and requirements are written. Next: I'll model it in Fusion with a
@@ -94,9 +96,8 @@ For project work afterwards, start Claude Code inside the archive (`cd ~/print-a
 
 ## Commands
 
-- `/dvalin:setup`: guided setup of the archive, Fusion connection and printer profile; re-run as a health check.
-- `/dvalin:new <slug> "<Title>"`: start a project from the template, then write its brief and requirements together with Claude.
-- `/dvalin:log [slug]`: record a print result (what changed, the print, the result, what's next) and offer to commit.
+- `/dvalin:setup`: guided setup of the archive, Fusion connection and printer profile; re-run as a health check. This is the one command you type.
+- **Starting a project** and **logging a print** need no command. Say what you want to make, or how a print came out, and Claude starts the right skill. Typing them works too: `/dvalin:new <slug> "<Title>"` and `/dvalin:log [slug]`.
 
 Three background skills load on their own when relevant: the project workflow and naming rules, Fusion modeling rules, and FDM design defaults. You don't call them.
 
@@ -107,7 +108,7 @@ Dvalin is new, and early feedback shapes it. If you try it, these steps cover th
 **A. Without Fusion or a printer**
 
 1. Install (above) and run `/dvalin:setup` to the end. Decline the GitHub backup unless you want to test it.
-2. In a new Claude Code session inside the archive, start a small project: `/dvalin:new test-clip "Test clip"`, and answer the brief questions.
+2. In a new Claude Code session inside the archive, say: `Start a project for a test clip`. Claude should propose a name (for example `test-clip`) and ask before creating anything; then answer the brief questions.
 3. Run `/dvalin:setup` again: it should report the archive as healthy (a Fusion warning is expected without Fusion).
 
 **B. With Fusion** (MCP server enabled)
@@ -116,7 +117,7 @@ Dvalin is new, and early feedback shapes it. If you try it, these steps cover th
 
 **C. With a printer**
 
-5. Slice the export in Bambu Studio, save the project as `slicer/test-clip-v1.3mf`, print it, and run `/dvalin:log test-clip`. A made-up result is fine if you only want to test the log step.
+5. Slice the export in Bambu Studio, save the project as `slicer/test-clip-v1.3mf`, print it, and tell Claude how it came out (for example `test-clip v1 printed fine and fits`). It should offer to log it. A made-up result is fine if you only want to test the log step.
 
 **Report** with a form, not a blank issue:
 

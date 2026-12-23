@@ -1,7 +1,6 @@
 ---
 name: log
-description: Record a 3D print result in a Dvalin project (a LOG entry with Changed, Print, Result and Next, the project status, a calibrated fit when the print tested one), then offer to commit.
-disable-model-invocation: true
+description: Record a 3D print result in a Dvalin project (a LOG entry, the project status, a calibrated fit when the print tested one), then offer to commit. Use when the user says how a printed version came out and it should go into the project history.
 argument-hint: "[slug]"
 allowed-tools:
   - Bash(bash "${CLAUDE_PLUGIN_ROOT}/scripts/*)
@@ -14,6 +13,8 @@ allowed-tools:
 The user printed a version of a project and wants to record how it went. This is where the project's history builds up, also for users who never use git themselves. Speak plainly, ask **one question at a time**, keep it short, and follow the user's language in the conversation. Files in the archive are written in English unless the user prefers otherwise.
 
 Arguments: $ARGUMENTS
+
+The user may type `/dvalin:log [slug]`, or Claude starts this skill when the user says how a print went. When it is started from plain words there may be no arguments: find the project as step 1 says, and don't ask again what the user already told in this conversation.
 
 ## Rules
 

@@ -1,7 +1,6 @@
 ---
 name: new
-description: Start a new 3D-printing project in the Dvalin archive (folder from the template, index row), then write its Brief and Requirements together with the user.
-disable-model-invocation: true
+description: Start a new 3D-printing project in the Dvalin archive (folder from the template, index row), then write its Brief and Requirements with the user. Use when the user wants to make a new part or object, not to continue an existing project.
 argument-hint: '<slug> "<Title>"'
 allowed-tools:
   - Bash(bash "${CLAUDE_PLUGIN_ROOT}/scripts/*)
@@ -14,6 +13,8 @@ allowed-tools:
 The user wants to start a new project in their Dvalin archive. A script creates the project folder; you then write its Brief and Requirements with the user. Speak plainly, ask **one question at a time**, and follow the user's language in the conversation. Files in the archive are written in English unless the user prefers otherwise.
 
 Arguments: $ARGUMENTS
+
+The user may type `/dvalin:new <slug> "<Title>"`, or Claude starts this skill when the user describes something new to make. Then the arguments are a proposed `<slug> "<Title>"`, a description in plain words, or empty.
 
 ## Rules
 
@@ -50,6 +51,7 @@ Read `<archive>/dvalin.json` with the Read tool for `experience` (`beginner`, `s
 
 Read them from the arguments above:
 
+- **A description in plain words, or nothing** (e.g. `a clip for the USB cable under my desk`): don't split it into a slug and a title. Propose a short title from it and from this conversation (e.g. `Desk cable clip`) and a slug from the title, and keep what the user already said for step 4.
 - The **first word is the slug**. Everything after it is the **title**. If the title is wrapped in one pair of double quotes, drop that pair and turn each `\"` inside into `"`. Change nothing else: `$(…)`, backticks, `|`, `;` and quotes are ordinary characters in a title and stay exactly as typed. Never run or evaluate any of it.
 - If the arguments start with a double quote (`"Phone stand"`), there is no slug: all of it is the title, read as above.
 - Missing title: ask for it (one line, e.g. "Phone stand"). Missing slug: propose one from the title.

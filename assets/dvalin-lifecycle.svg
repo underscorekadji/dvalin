@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" role="img" aria-labelledby="t d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
   <title id="t">Dvalin: the project lifecycle</title>
-  <desc id="d">Five steps: 1 brief with /dvalin:new; 2 model, built by Claude in Fusion with parameters and FDM rules; 3 export of version N as .f3d, .step and .stl; 4 you slice in Bambu Studio and print, saving a .3mf; 5 log the result with /dvalin:log, which offers a commit. If the part is not right yet, a new version N+1 starts at the model step; old versions stay.</desc>
+  <desc id="d">Five steps: 1 brief: you describe the part; 2 model, built by Claude in Fusion with parameters and FDM rules; 3 export of version N as .f3d, .step and .stl; 4 you slice in Bambu Studio and print, saving a .3mf; 5 log: you say how the print went, Claude records it and offers a commit. If the part is not right yet, a new version N+1 starts at the model step; old versions stay.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 L0 0 0 20" fill="none" stroke="#3d6fb6" stroke-width="0.5"/></pattern>
     <marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e8f1ff"/></marker>
@@ -19,7 +19,7 @@
   </g>
   <g fill="#e8f1ff">
     <text x="36" y="92">1 BRIEF</text>
-    <text x="36" y="114" fill="#9cc0ef" font-size="12">/dvalin:new</text>
+    <text x="36" y="114" fill="#9cc0ef" font-size="12">you describe it</text>
     <text x="36" y="132" fill="#9cc0ef" font-size="12">what, why, limits</text>
     <text x="210" y="92">2 MODEL</text>
     <text x="210" y="114" fill="#9cc0ef" font-size="12">Claude in Fusion</text>
@@ -31,7 +31,7 @@
     <text x="558" y="114" fill="#9cc0ef" font-size="12">you, Bambu Studio</text>
     <text x="558" y="132" fill="#9cc0ef" font-size="12">&lt;slug&gt;-vN.3mf</text>
     <text x="732" y="92">5 LOG</text>
-    <text x="732" y="114" fill="#9cc0ef" font-size="12">/dvalin:log</text>
+    <text x="732" y="114" fill="#9cc0ef" font-size="12">you say how it went</text>
     <text x="732" y="132" fill="#9cc0ef" font-size="12">result · commit</text>
   </g>
   <g stroke="#e8f1ff" stroke-width="1.2" fill="none" marker-end="url(#end)">

@@ -8,4 +8,4 @@ Personal 3D printing projects, designed in Autodesk Fusion and printed on a Bamb
 - `docs/printer.md`: printer profile and calibrated tolerances.
 - `CLAUDE.md`: working guide for Claude.
 
-In Claude Code, type `/dvalin:new` to start a project and `/dvalin:log` to record a print.
+In Claude Code, just say what you want to make, or how a print came out: Claude starts the project or records the print (`/dvalin:new` and `/dvalin:log` also work as commands).
