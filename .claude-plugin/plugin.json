@@ -1,6 +1,6 @@
 {
   "name": "dvalin",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A print archive for 3D printing: model in Autodesk Fusion, slice for Bambu Lab printers, and keep every project, setting and result in one git-backed folder.",
   "author": { "name": "underscorekadji" },
   "license": "MIT"
