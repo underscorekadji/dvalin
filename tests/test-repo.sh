@@ -95,4 +95,8 @@ assert_grep "README example names a sliding-fit clearance" 'sliding-fit clearanc
 assert_grep "README example credits the FDM defaults" 'from the FDM defaults.' README.md
 
 
+# release tags are plain vX.Y.Z, like other single-plugin repositories
+assert_grep "release tags the commit v<version>" 'tag="v$new"' .github/workflows/release.yml
+if git grep -n "dvalin--v" -- . ':!tests/test-repo.sh'; then bad "no dvalin--v tag format left"; else ok "no dvalin--v tag format left"; fi
+
 t_summary

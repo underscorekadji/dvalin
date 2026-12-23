@@ -2,7 +2,7 @@ name: release
 # Run by hand: Actions → release → Run workflow, or
 #   gh workflow run release -f bump=patch            (add -f dry_run=true to only preview)
 # Runs the tests, raises the version in .claude-plugin/plugin.json, commits it to main,
-# tags the commit dvalin--v<version> (the form `claude plugin tag` uses) and publishes a
+# tags the commit v<version> and publishes a
 # GitHub release. Users get the new version through `claude plugin update`.
 on:
   workflow_dispatch:
@@ -44,7 +44,7 @@ jobs:
         run: |
           old="$(perl -MJSON::PP -e 'local $/; open my $h, "<", $ARGV[0] or die; print JSON::PP->new->decode(<$h>)->{version}' .claude-plugin/plugin.json)"
           new="$(bash .github/scripts/bump-version.sh "$BUMP" .claude-plugin/plugin.json)"
-          tag="dvalin--v$new"
+          tag="v$new"
           if git rev-parse -q --verify "refs/tags/$tag" >/dev/null || [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
             echo "::error::tag $tag already exists"; exit 1
           fi
@@ -70,7 +70,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.bump.outputs.version }}
           TAG: ${{ steps.bump.outputs.tag }}
-        run: gh release create "$TAG" --verify-tag --title "dvalin $VERSION" --generate-notes
+        run: gh release create "$TAG" --verify-tag --title "v$VERSION" --generate-notes
       - name: Dry run note
         if: ${{ inputs.dry_run }}
         run: echo "Dry run — nothing was committed, tagged or published." >> "$GITHUB_STEP_SUMMARY"

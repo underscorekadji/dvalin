@@ -52,4 +52,4 @@ Owner only. A release is what users receive: Claude Code offers an update only w
 gh workflow run release -f bump=patch     # or minor / major; add -f dry_run=true to only preview
 ```
 
-It runs the tests on macOS and Windows, raises the version, commits it to `main`, tags the commit `dvalin--v<version>` and publishes a GitHub release. Afterwards run `git pull --rebase` locally, because `main` now has the release commit. Users who watch releases see it; mention notable changes in the release notes.
+It runs the tests on macOS and Windows, raises the version, commits it to `main`, tags the commit `v<version>` and publishes a GitHub release. Afterwards run `git pull --rebase` locally, because `main` now has the release commit. Users who watch releases see it; mention notable changes in the release notes.
