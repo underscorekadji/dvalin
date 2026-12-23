@@ -9,7 +9,7 @@ Thank you for helping. Dvalin is a Claude Code plugin: skills in `skills/*/SKILL
   - Keep the pull request small and about one thing.
   - CI must be green on macOS and Windows.
   - The owner reviews and merges.
-- Only the owner pushes to `main` and runs the release workflow.
+- Only the owner pushes to `main` and runs the Release workflow.
 
 Everything in the repository is in English: code, comments, docs, commit messages, issues and pull requests.
 
@@ -49,7 +49,7 @@ claude plugin validate .
 Owner only. A release is what users receive: Claude Code offers an update only when the `version` in `.claude-plugin/plugin.json` changes, so ordinary pushes to `main` do not reach users who already have it installed. The version decides *when* an update is offered, not which commit arrives: whoever installs or updates later gets what `main` holds at that moment, under the latest release number, so keep `main` releasable. Never edit the version by hand. Run the release workflow instead:
 
 ```
-gh workflow run release -f bump=patch     # or minor / major; add -f dry_run=true to only preview
+gh workflow run release.yml -f bump=patch  # or minor / major; add -f dry_run=true to only preview
 ```
 
 It runs the tests on macOS and Windows, raises the version, commits it to `main`, tags the commit `v<version>` and publishes a GitHub release. Afterwards run `git pull --rebase` locally, because `main` now has the release commit. Users who watch releases see it; mention notable changes in the release notes.

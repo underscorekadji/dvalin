@@ -1,9 +1,9 @@
-name: release
-# Run by hand: Actions → release → Run workflow, or
-#   gh workflow run release -f bump=patch            (add -f dry_run=true to only preview)
+name: Release
+run-name: "Release: ${{ inputs.bump }}${{ inputs.dry_run && ' (dry run)' || '' }}"
+# Run by hand: Actions → Release → Run workflow, or
+#   gh workflow run release.yml -f bump=patch           (add -f dry_run=true to only preview)
 # Runs the tests, raises the version in .claude-plugin/plugin.json, commits it to main,
-# tags the commit v<version> and publishes a
-# GitHub release. Users get the new version through `claude plugin update`.
+# tags the commit v<version> and publishes a GitHub release. Users get the new version through `claude plugin update`.
 on:
   workflow_dispatch:
     inputs:
@@ -23,18 +23,22 @@ permissions:
   contents: read
 jobs:
   test:
+    name: Tests
     # only the repository owner starts or re-runs a release (triggering_actor covers re-runs).
     # With a ruleset on main, only the owner can push there anyway; this keeps a re-run by anyone else from releasing.
     if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
     uses: ./.github/workflows/test.yml
   release:
+    name: Bump, tag and publish
     needs: test
     if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Raise the version
@@ -60,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(release): dvalin $VERSION" -- .claude-plugin/plugin.json
+          git commit -m "chore(release): v$VERSION" -- .claude-plugin/plugin.json
           git tag -a "$TAG" -m "dvalin $VERSION"
           # atomic: main and the tag move together or not at all (fails if main moved since the run started)
           git push --atomic origin "HEAD:refs/heads/main" "refs/tags/$TAG"

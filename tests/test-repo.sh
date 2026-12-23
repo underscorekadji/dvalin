@@ -99,4 +99,18 @@ assert_grep "README example credits the FDM defaults" 'from the FDM defaults.' R
 assert_grep "release tags the commit v<version>" 'tag="v$new"' .github/workflows/release.yml
 if git grep -n "dvalin--v" -- . ':!tests/test-repo.sh'; then bad "no dvalin--v tag format left"; else ok "no dvalin--v tag format left"; fi
 
+# --- Actions: readable names, no stray runs
+CI=.github/workflows/test.yml; REL=.github/workflows/release.yml
+if grep -qx "name: CI" "$CI"; then ok "CI workflow is named CI"; else bad "CI workflow is named CI"; fi
+if grep -qx "name: Release" "$REL"; then ok "release workflow is named Release"; else bad "release workflow is named Release"; fi
+if grep -q "^run-name: \"Release: \${{ inputs.bump }}" "$REL"; then ok "a release run is titled with its bump"; else bad "a release run is titled with its bump"; fi
+if "$PERL" -0ne 'exit(/\n  push:\n    branches: \[main\]\n/ ? 0 : 1)' "$CI"; then ok "CI runs on pushes to main only (not on tags)"; else bad "CI runs on pushes to main only (not on tags)"; fi
+for f in "$CI" "$REL"; do
+  if "$PERL" -0ne 'my ($j) = /\njobs:\n(.*)\z/s; my @ids = $j =~ /^  ([A-Za-z_-]+):\n/mg; my @bad = grep { $j !~ /^  \Q$_\E:\n(?:    .*\n)*?    name: \S/m } @ids; exit(@ids && !@bad ? 0 : 1)' "$f"; then ok "$f: every job has a display name"; else bad "$f: every job has a display name"; fi
+  if grep -n 'actions/checkout@v[0-6]\b' "$f"; then bad "$f uses actions/checkout@v7"; else ok "$f uses actions/checkout@v7"; fi
+done
+assert_eq "both CI jobs have a time limit" "2" "$(grep -c 'timeout-minutes:' "$CI")"
+assert_eq "the release job has a time limit" "1" "$(grep -c 'timeout-minutes:' "$REL")"
+assert_grep "CI writes the test result to the run summary" 'GITHUB_STEP_SUMMARY' "$CI"
+
 t_summary
