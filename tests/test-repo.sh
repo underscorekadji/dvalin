@@ -123,4 +123,12 @@ for p in .DS_Store Thumbs.db .vscode/ .idea/ .claude/settings.local.json .claude
 done
 if [ -n "$(git ls-files -ci --exclude-standard)" ]; then bad "no tracked file is ignored: $(git ls-files -ci --exclude-standard | tr "\n" " ")"; else ok "no tracked file is ignored"; fi
 
+# README badges: CI points at a real workflow, license matches LICENSE
+badge_wf=$(sed -n "s|.*actions\/workflows\/\([^/]*\.yml\)\/badge\.svg.*|\1|p" README.md | head -1)
+if [ -n "$badge_wf" ] && [ -f ".github/workflows/$badge_wf" ]; then ok "CI badge points at .github/workflows/$badge_wf"; else bad "CI badge points at an existing workflow (got '$badge_wf')"; fi
+assert_grep "README has a release badge" "img.shields.io/github/v/release/underscorekadji/dvalin" README.md
+assert_grep "README has a Claude Code plugin badge" "img.shields.io/badge/Claude_Code-plugin-" README.md
+if grep -q "^MIT License" LICENSE && grep -q "img.shields.io/badge/license-MIT-" README.md; then ok "license badge matches LICENSE"; else bad "license badge matches LICENSE"; fi
+if [ "$(sed -n 3p README.md | cut -c1-3)" = "[![" ]; then ok "badges sit right under the title"; else bad "badges sit right under the title"; fi
+
 t_summary

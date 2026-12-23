@@ -1,5 +1,7 @@
 # Dvalin
 
+[![CI](https://github.com/underscorekadji/dvalin/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/underscorekadji/dvalin/actions/workflows/test.yml) [![Release](https://img.shields.io/github/v/release/underscorekadji/dvalin)](https://github.com/underscorekadji/dvalin/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=claude&logoColor=white)](https://docs.claude.com/en/docs/claude-code/plugins)
+
 Dvalin is a Claude Code plugin that turns Claude into an engineering partner for hobby 3D printing on Bambu Lab printers, with modeling in Autodesk Fusion.
 
 ![Dvalin assembly: you talk to Claude Code; the Dvalin plugin inside it brings the /dvalin:setup command you type, the new and record skills Claude starts when you describe a part or a print result, three background skills, checked scripts and templates, and an entry for Fusion's MCP server at 127.0.0.1. It works with Autodesk Fusion and with your print archive (git and Git LFS on your computer); you slice and print in Bambu Studio; a GitHub backup is optional.](assets/dvalin-assembly.svg)
