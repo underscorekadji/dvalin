@@ -374,7 +374,7 @@ if grep -niE 'slicing helpers' "$DVALIN_ROOT/.claude-plugin/marketplace.json" "$
 else ok "manifests promise no slicing helpers"; fi
 # permissions: auto mode is the starting mode; setup says once that Yes is fine
 assert_grep "README: auto mode is the starting mode" 'the starting mode of interactive sessions since Claude Code 2.1.283' "$DVALIN_ROOT/README.md"
-assert_grep "README: start setup in the home folder" 'Open a terminal in your home folder' "$DVALIN_ROOT/README.md"
+assert_grep "README: start setup in the home folder" 'Start Claude Code in your home folder' "$DVALIN_ROOT/README.md"
 assert_grep "setup's first message says Yes is fine" 'answering Yes is fine' "$U"
 if grep -n 'default (manual)' "$SK"/*/SKILL.md "$DVALIN_ROOT/README.md"; then bad "manual mode is not called the default"
 else ok "manual mode is not called the default"; fi

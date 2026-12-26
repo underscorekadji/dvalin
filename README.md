@@ -29,7 +29,7 @@ print-archive/
 ├── README.md            # index of all projects
 ├── docs/printer.md      # your printer, materials and calibrated tolerances
 └── projects/
-    └── desk-clip/
+    └── desk-clip/       # one folder per project (this one is "desk-clip")
         ├── README.md    # brief, requirements, parts, status
         ├── LOG.md       # one entry per version: changed / print / result / next
         ├── cad/         # desk-clip-v1.f3d, desk-clip-v2.f3d …
@@ -55,38 +55,43 @@ An example, shortened:
 
 ## Requirements
 
-- **macOS.** Windows: the scripts pass CI on Windows, but full setup there is not verified yet.
-- **Claude Code**, with basic familiarity.
-- **git**, which Claude Code uses to download the plugin. Setup also needs **Git LFS** for large files (models, exports, slicer projects) and helps you install it.
-- **gh** (GitHub CLI), optional: only for a GitHub backup of your archive.
-- **Autodesk Fusion** with its MCP server enabled. Optional but recommended: without it you lose the modeling help.
-- **Bambu Studio**, optional, for slicing.
+| What | Needed? | What for |
+|---|---|---|
+| **Mac** | required | Dvalin is made and tested on macOS. Windows: the scripts pass CI there, but a full setup is not verified yet. |
+| **Claude Code** | required | Dvalin runs inside it: in the terminal (`claude`) or in a local session in the desktop app's **Code** tab. Basic familiarity is enough. |
+| **git** | required | Claude Code downloads the plugin with it, and your archive keeps its history in it. A fresh Mac needs step 1 of Install. |
+| **Git LFS** | required; setup helps install it | Keeps large files (models, exports, slicer projects) in the archive. |
+| **Autodesk Fusion** with its MCP server | recommended | Claude builds and exports your models in it. Without Fusion everything else works. |
+| **Bambu Studio** | optional | You slice and print there. |
+| **gh** (GitHub CLI) | optional; setup helps install it | Only for a backup of your archive on GitHub. |
 
 ## Install
 
-On a fresh Mac, install git first: in Terminal, run `xcode-select --install` and click **Install** in the dialog (Apple's Command Line Tools; it takes a few minutes). Setup installs the rest later.
-
-In Claude Code:
-
-1. Add the marketplace:
+1. **Fresh Mac only: install git.** In Terminal, run `xcode-select --install` and click **Install** in the dialog (Apple's Command Line Tools; it takes a few minutes). Skip this step if `git --version` already prints a version.
+2. **Open Claude Code:** type `claude` in Terminal, or start a local session in the desktop app's **Code** tab. Everything below is typed into its chat; you don't need a separate terminal.
+3. **Add the marketplace:**
 
    ```
    /plugin marketplace add underscorekadji/dvalin
    ```
 
-2. Install the plugin:
+4. **Install the plugin:**
 
    ```
    /plugin install dvalin@dvalin
    ```
 
-3. Load it: type `/reload-plugins`.
+5. **Load it:** type `/reload-plugins`.
 
-If adding the marketplace fails, clone the repository (`git clone https://github.com/underscorekadji/dvalin.git`) and add that folder instead: `/plugin marketplace add <path-to-folder>`.
+If the desktop app doesn't accept steps 3 to 5, run this once in Terminal, then start a new session:
+
+```
+claude plugin marketplace add underscorekadji/dvalin && claude plugin install dvalin@dvalin
+```
 
 ## First run
 
-Open a terminal in your home folder (a new Terminal window starts there; any folder other than the future archive works), start Claude Code with `claude`, and type:
+Start Claude Code in your home folder: a new Terminal window starts there, and in the desktop app you choose the folder for the session. Any folder other than the future archive works. Then type:
 
 ```
 /dvalin:setup
@@ -94,7 +99,7 @@ Open a terminal in your home folder (a new Terminal window starts there; any fol
 
 Setup is guided and resumable, in six steps: it chooses the archive folder (default `~/print-archive`), checks git and Git LFS, asks about your printer, creates the archive, offers a GitHub backup, and connects Fusion last. Then it explains the process. You can re-run it any time as a health check.
 
-For project work afterwards, start Claude Code inside the archive (`cd ~/print-archive && claude`): the archive's own instructions load and file edits there need no extra permission.
+For project work afterwards, start Claude Code inside the archive (`cd ~/print-archive && claude`, or choose that folder in the desktop app): the archive's own instructions load and file edits there need no extra permission.
 
 ## Commands
 
@@ -134,11 +139,13 @@ Please include what we need to reproduce it: the command or setup step, what hap
 claude plugin marketplace update dvalin && claude plugin update dvalin@dvalin
 ```
 
-Then quit Claude Code and open it again in a new terminal window. `claude plugin list` shows the version you have.
+Then quit Claude Code and open it again: in a new terminal window, or restart the desktop app. `claude plugin list` shows the version you have.
 
 **Start over.** To test setup from scratch: `claude plugin uninstall dvalin@dvalin`, delete the folder `~/.config/dvalin`, and move your test archive aside (don't delete it if it holds designs you want to keep). Then install again.
 
 ## Troubleshooting
+
+**Adding the marketplace fails.** Clone the repository (`git clone https://github.com/underscorekadji/dvalin.git`) and add that folder instead: `/plugin marketplace add <path-to-folder>`.
 
 **Fusion MCP shows as failed.** Expected whenever Fusion isn't running: Claude Code connects when the session starts. Start Fusion, then type `/mcp`, pick `plugin:dvalin:fusion` and choose **Reconnect**. Dvalin works without Fusion.
 
@@ -148,7 +155,7 @@ Then quit Claude Code and open it again in a new terminal window. `claude plugin
 
 **The Bash sandbox blocks setup.** With the sandbox on, writes to `~/.config/dvalin` and to an archive outside the session folder fail with `cannot write <path> (blocked by the Claude Code sandbox?)`. Either add both paths to `sandbox.filesystem.allowWrite` in your user settings, or run `/dvalin:setup` with `/sandbox` off. Restore your settings afterwards.
 
-**A tool is not found (git, git-lfs, gh) after installing it.** Quit Claude Code, open a **new** Terminal window (restarting Claude Code in the same window keeps the old search path), start Claude Code there and run `/dvalin:setup` again. It resumes where it stopped.
+**A tool is not found (git, git-lfs, gh) after installing it.** Quit Claude Code, open a **new** Terminal window (restarting Claude Code in the same window keeps the old search path), start Claude Code there and run `/dvalin:setup` again (in the desktop app: quit the app completely and reopen it). It resumes where it stopped.
 
 More detail: [installing git, Git LFS and gh](skills/setup/install.md) and [the Fusion connection](skills/setup/fusion-mcp.md).
 

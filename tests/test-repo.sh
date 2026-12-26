@@ -131,4 +131,22 @@ assert_grep "README has a Claude Code plugin badge" "img.shields.io/badge/Claude
 if grep -q "^MIT License" LICENSE && grep -q "img.shields.io/badge/license-MIT-" README.md; then ok "license badge matches LICENSE"; else bad "license badge matches LICENSE"; fi
 if [ "$(sed -n 3p README.md | cut -c1-3)" = "[![" ]; then ok "badges sit right under the title"; else bad "badges sit right under the title"; fi
 
+# tester feedback: background skills one per line; scripts line says what they need
+A=assets/dvalin-assembly.svg
+for s in workflow fusion-modeling fdm-defaults; do
+  if grep -q ">$s</text>" "$A"; then ok "assembly: $s on its own line"; else bad "assembly: $s on its own line"; fi
+done
+assert_grep "assembly: scripts need only what macOS has" "bash + perl, built into macOS" "$A"
+assert_grep "assembly: scripts are readable and tested" "readable · tested in CI" "$A"
+if grep -q "no python / node" "$A"; then bad "assembly: old scripts line gone"; else ok "assembly: old scripts line gone"; fi
+
+# tester feedback: structured Requirements and Install, desktop app, project folder in the tree
+assert_grep "README: Requirements is a table" "| What | Needed? | What for |" README.md
+assert_grep "README: Claude Code desktop app works too" "local session in the desktop app's **Code** tab" README.md
+assert_grep "README: everything is typed in the chat" "Everything below is typed into its chat" README.md
+assert_grep "README: terminal fallback for /plugin" "claude plugin marketplace add underscorekadji/dvalin && claude plugin install dvalin@dvalin" README.md
+assert_grep "README: clone fallback lives in Troubleshooting" "**Adding the marketplace fails.**" README.md
+assert_grep "README: tree says desk-clip is a project folder" "# one folder per project" README.md
+if grep -q "^On a fresh Mac, install git first" README.md; then bad "README: fresh-Mac step is inside the numbered Install steps"; else ok "README: fresh-Mac step is inside the numbered Install steps"; fi
+
 t_summary
