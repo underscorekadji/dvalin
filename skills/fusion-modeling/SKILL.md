@@ -32,7 +32,7 @@ The `document` feature type of `fusion_mcp_execute` can save and close documents
 
 ## Check the setup first
 
-Before you change an existing model, read Print settings in the project's `README.md` and the printer in `<archive>/docs/printer.md`. If the printer or nozzle differs, name both setups and ask which one the new version is for. Do this even if Fusion can't be reached.
+Before you change an existing model, read Print settings in the project's `README.md` and the printer in `<archive>/docs/printer.md`. If the printer or nozzle differs, name both setups and ask which one the new version is for. If no printer is recorded, say so and ask the same. Do this even if Fusion can't be reached.
 
 ## Check the connection first
 
@@ -83,6 +83,6 @@ File names follow the archive conventions (see `dvalin:workflow`):
 - multi-part versions: `exports/<slug>-vN-<part>.stl` and `exports/<slug>-vN-<part>.step`;
 - one `cad/<slug>-vN.f3d` per version.
 
-After a successful export, write the setup this version was designed for into Print settings in the project's `README.md` with the Edit tool: `Nozzle`, `Layer height`, and `Printer` with the version (e.g. `A1 mini (v3)`; add the row if an older project has none). Tell the user which setup that is. `dvalin:record` commits the change later.
+After a successful export, write the setup this version was designed for into Print settings in the project's `README.md` with the Edit tool: `Nozzle`, `Layer height`, and `Printer` with the version (e.g. `A1 mini (v3)`; add the row if an older project has none). Write only values that the user or a file gave, and leave the rest empty. If a value there would change, show it and ask first. Tell the user which setup that is. `dvalin:record` commits the change later.
 
 The next steps are the user's: slice in Bambu Studio and save the project as `slicer/<slug>-vN.3mf`, print, then say how it came out, so Claude records it with the `dvalin:record` skill.

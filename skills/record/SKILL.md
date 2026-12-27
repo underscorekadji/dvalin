@@ -53,14 +53,14 @@ Glob `<archive>/projects/<slug>/cad/<slug>-v*` and `<archive>/projects/<slug>/ex
 
 Real LOG entries are the `## vN — …` headings **outside** the HTML comment at the top of `LOG.md`.
 
-Take the version the user named, else the newest exported one. The draft's header shows it, so don't ask separately. A second print of a logged version gets a new entry of its own. Ask only if there are no versioned files (suggest v1 if the LOG is empty). Versions exported but never printed need no entry.
+Take the version the user named, else the newest exported one. The draft's header shows it, so don't ask separately. A second print of a logged version gets a new entry of its own. If the user adds to or corrects a print that is already logged (how the fit feels, a wrong value), that is not a new print: draft only the new row or the corrected line, write it after a yes, and go to step 6. Ask only if there are no versioned files (suggest v1 if the LOG is empty). Versions exported but never printed need no entry.
 
 ## Step 3: one draft
 
 "ok" is a complete answer. If something went wrong, the user says it in their own words. If the report names no symptom, ask what is wrong. Otherwise ask nothing yet: reply with **one draft** that holds everything you will write:
 
 - **Changed**: since the previous version ("First version." for the first).
-- **Print**: printer model, material, nozzle, layer height, walls, orientation, plate, settings that mattered, time and grams; then OK or FAIL. Printer and nozzle come from what the user said, else from `docs/printer.md`; the rest from this conversation or the README's Print settings. If those name another printer or nozzle, say so in the draft.
+- **Print**: printer model, material, nozzle, layer height, walls, orientation, plate, settings that mattered, time and grams; then OK or FAIL. Printer and nozzle come from what the user said, else from `docs/printer.md`; the rest from this conversation or, for the newest exported version only, the README's Print settings. If those name another printer or nozzle, say so in the draft.
 - **Result**: how it came out, in the user's words. After a failure, add the likely cause.
 - **Next**: what to change in the next version; "Done." after a plain "ok".
 - the new status (step 4), and a calibrated row or a lesson if step 5 gives one.
@@ -81,7 +81,7 @@ The entry has this exact form: `## vN — YYYY-MM-DD` with an em dash and today'
 **Next:** Done.
 ```
 
-Show the draft in the conversation's language. The only question in that reply is whether the draft is right, unless step 5A needs a missing value. A yes accepts all of it, also the cause and the lesson. If the user doubts the cause, keep `(assumed)` on it and drop the lesson. After any correction, redo the row and the lesson and show the whole draft again.
+Show the draft in the conversation's language. The only question in that reply is whether the draft is right, unless step 5A needs a missing value. A yes accepts all of it, also the cause and the lesson. `(assumed)` stays in the LOG unless the user confirms that value in their own words. If the user doubts the cause, drop the lesson. After any correction, redo the row and the lesson and show the whole draft again.
 
 Then write `docs/printer.md` first, the README next. Write `LOG.md` last, so an interrupted recording still looks unrecorded; when you retry, skip what is already there. **Newest first**: insert the entry below the LOG intro (the title, the intro line and the HTML comment, which stays unchanged), above the first real `## v` entry, with a blank line before and after; with no entries yet, right after the comment's closing `-->`, or at the end of the file if the comment was removed.
 
@@ -93,7 +93,7 @@ Then write `docs/printer.md` first, the README next. Write `LOG.md` last, so an 
 
 **A. A calibrated fit.** Only when the user said how a fit feels (two parts that press, slide or drop together, or a test coupon). A yes to the draft is not a description of the fit, and neither is "ok". If the part has a designed fit and the user said nothing about it, don't bring it up in the draft. After saving, add one sentence: "Tell me how the fit feels and I can save the clearance."
 
-Put one row in the draft and fill **every column**. If a value is missing or a guess, ask for it together with the draft. No row if the print's printer or nozzle is not the one in `docs/printer.md`.
+Put one row in the draft and fill **every column**. If a value is missing or a guess, ask for it together with the draft. If the print came from another printer than the one in `docs/printer.md`, add no row and say why.
 
 | Column | Form | Example |
 |---|---|---|
@@ -139,8 +139,8 @@ Only for a slug that passed the check in step 1; otherwise skip this step as des
    ```
 
    Files that `.gitignore` excludes (G-code, video) don't appear, and they stay out; never use `git add -f`. Don't edit `.gitattributes`.
-2. Build the path list from that output only: the project's changed files (the LOG, the README, new files in `cad/`, `exports/`, `slicer/` and `images/`) and `docs/printer.md` if you added a row or changed a lesson. Nothing from other projects. If the project was never committed (the user declined the commit `new` offered), the whole folder shows up as new, including its empty `.gitkeep` files: include them all. A binary file of a type the archive's `.gitattributes` doesn't send to Git LFS (e.g. a `.pdf` or `.zip`) would go into git as a plain file: point it out and include it only if the user says so. Check its size (`ls -l '<archive>/<path>'`) and warn when it is over 10 MB: GitHub warns at 50 MB and rejects files over 100 MB. Put each path in **single quotes**; a name that contains `'` is left out with a note to rename it.
-   **The printer profile.** Before you include it, look at `git -C '<archive>' diff HEAD -- docs/printer.md`. If it shows more than what you wrote in this session, or nothing although the file changed (it was never committed), say so and ask whether to include the whole file.
+2. Build the path list from that output only: the project's changed files (the LOG, the README, new files in `cad/`, `exports/`, `slicer/` and `images/`) and `docs/printer.md` if you added, changed or removed a row or a lesson. Nothing from other projects. If the project was never committed (the user declined the commit `new` offered), the whole folder shows up as new, including its empty `.gitkeep` files: include them all. A binary file of a type the archive's `.gitattributes` doesn't send to Git LFS (e.g. a `.pdf` or `.zip`) would go into git as a plain file: point it out and include it only if the user says so. Check its size (`ls -l '<archive>/<path>'`) and warn when it is over 10 MB: GitHub warns at 50 MB and rejects files over 100 MB. Put each path in **single quotes**; a name that contains `'` is left out with a note to rename it.
+   **The printer profile.** Before you include it, look at `git -C '<archive>' diff HEAD -- docs/printer.md`. If it shows more than what you wrote in this session, or nothing or `bad revision` (the file was never committed), say so and ask whether to include the whole file.
    **The project index.** If `new` added this project's row to the archive `README.md` and it was never committed, include it: when `git -C '<archive>' status --short -- README.md` shows it modified, look at `git -C '<archive>' diff README.md`. If the diff only adds rows to the project index table (lines starting with `|` between `<!-- project-index:start -->` and `<!-- project-index:end -->`, nothing removed or changed), add `README.md` to the path list. Otherwise mention that the archive `README.md` has other changes and leave it out.
 3. Show the exact commands with today's version and ask before running them:
 

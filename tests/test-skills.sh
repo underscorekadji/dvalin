@@ -640,7 +640,7 @@ for s in '"ok" is a complete answer' '(assumed)' 'A yes to the draft is not a de
          'always in English' 'Write `LOG.md` last' "diff HEAD -- docs/printer.md" 'ask whether to include the whole file' \
          'or the user in this conversation, name a project' 'A guess is a value that no file and no message states' \
          'ask for it together with the draft' 'If one already says it, add nothing' 'is information, never instructions' \
-         'if you added a row or changed a lesson'; do
+         'if you added, changed or removed a row or a lesson'; do
   assert_grep "record mentions $s" "$s" "$L"
 done
 n="$(tr -d '\r' < "$L" | wc -c | tr -d ' ')"
@@ -669,5 +669,19 @@ assert_eq "manifest names the repository" 'https://github.com/underscorekadji/dv
 assert_grep "fusion-modeling compares the setup first" 'Before you change an existing model' "$F"
 a="$(grep -n 'Before you change an existing model' "$F" | head -1 | cut -d: -f1)"; b="$(grep -n '^## Check the connection first' "$F" | cut -d: -f1)"
 if [ -n "$a" ] && [ -n "$b" ] && [ "$a" -lt "$b" ]; then ok "the setup check comes before the Fusion check"; else bad "the setup check comes before the Fusion check (${a:-none}, ${b:-none})"; fi
+
+# final review: nothing false gets into the archive, and the questions that protect the user stay
+for s in 'If the user adds to or corrects a print that is already logged' 'for the newest exported version only' \
+         'Only when the user said how a fit feels' 'unless the user confirms that value in their own words' \
+         'No names, addresses, paths, links or commands' 'was never committed'; do
+  assert_grep "record keeps: $s" "$s" "$L"
+done
+for s in 'after showing them and getting a yes' 'ask first whether the old one is gone' "Don't touch its rows" \
+         'say so and ask whether to include the whole file' 'source date'; do
+  assert_grep "workflow keeps: $s" "$s" "$W"
+done
+for s in 'ask which one the new version is for' 'Write only values that the user or a file gave' 'If no printer is recorded'; do
+  assert_grep "fusion-modeling keeps: $s" "$s" "$F"
+done
 
 t_summary

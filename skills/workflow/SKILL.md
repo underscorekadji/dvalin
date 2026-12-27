@@ -62,7 +62,7 @@ These skills run checked scripts that keep the index, the template and the histo
 - **A new printer**: ask first whether the old one is gone. The archive holds one profile, so for a second printer say that and change nothing. If the old one was replaced:
   1. Rename the heading `## Calibrated tolerances` to `## Earlier setup: <printer> (until YYYY-MM-DD)`, with the old printer's name. Don't touch its rows.
   2. Above it, add a new `## Calibrated tolerances` with the same intro line and table header, and no rows.
-  3. Replace the printer's heading and table and the AMS section. Take the specs from `${CLAUDE_PLUGIN_ROOT}/templates/printer-models.tsv` and tag them `(verify)`; if the model isn't there, ask. Never fill them from memory. Ask for the nozzle and the build plate. Lessons stay.
+  3. Replace the printer's heading and table and the AMS section. Take the specs from `${CLAUDE_PLUGIN_ROOT}/templates/printer-models.tsv` and tag them `(verify)`; if the model isn't there, ask. Never fill them from memory. Update the source date in the intro line too. Ask for the nozzle and the build plate. Lessons stay.
 
 Then look at `git -C '<archive>' diff HEAD -- docs/printer.md` and offer the matching commit:
 
@@ -71,7 +71,7 @@ git -C '<archive>' commit -m 'Remove a print lesson' -- docs/printer.md
 git -C '<archive>' commit -m 'Change the printer profile' -- docs/printer.md
 ```
 
-If the diff shows more than your edit, or nothing (the file was never committed and needs `git add` first), say so and ask whether to include the whole file. Don't offer a push here.
+If the diff shows more than your edit, or nothing or `bad revision` (the file was never committed and needs `git add` first), say so and ask whether to include the whole file. Don't offer a push here.
 
 ## When Dvalin itself is wrong
 
