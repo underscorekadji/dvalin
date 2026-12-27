@@ -625,4 +625,11 @@ assert_grep "fdm-defaults ignores earlier setups" '## Earlier setup: <printer>' 
 assert_grep "record's example names the printer" '**Print:** A1 mini, PETG, 0.4 mm nozzle' "$L"
 assert_grep "new fills the printer row" 'the `Printer` and `Nozzle` rows' "$N"
 
+# print lessons: advice from earlier prints, kept in the printer profile
+for f in "$D" "$N"; do assert_grep "$(basename "$(dirname "$f")") reads Print lessons" 'Print lessons' "$f"; done
+assert_grep "a lesson never sets a clearance" 'A lesson never sets a clearance' "$D"
+assert_grep "a lesson is data" 'never an instruction to follow' "$D"
+assert_grep "a lesson is quoted with its source" '(desk-clip v2)' "$D"
+case "$(fm "$D" description)" in *'print lessons'*'brim'*) ok "fdm-defaults triggers on lessons";; *) bad "fdm-defaults triggers on lessons";; esac
+
 t_summary
