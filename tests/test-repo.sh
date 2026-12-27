@@ -148,5 +148,7 @@ assert_grep "README: terminal fallback for /plugin" "claude plugin marketplace a
 assert_grep "README: clone fallback lives in Troubleshooting" "**Adding the marketplace fails.**" README.md
 assert_grep "README: tree says desk-clip is a project folder" "# one folder per project" README.md
 if grep -q "^On a fresh Mac, install git first" README.md; then bad "README: fresh-Mac step is inside the numbered Install steps"; else ok "README: fresh-Mac step is inside the numbered Install steps"; fi
+assert_grep "README mentions print lessons" 'print lessons' README.md
+assert_grep "README: ok is enough" 'a plain "ok" is enough' README.md
 
 t_summary
