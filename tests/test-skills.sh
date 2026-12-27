@@ -651,4 +651,18 @@ if grep -n 'Ask, one at a time' "$L"; then bad "record no longer asks field by f
 case "$(fm "$L" description)" in *'good or bad'*'it snapped'*) ok "record triggers on a failed print";; *) bad "record triggers on a failed print";; esac
 assert_grep "record asks one thing about the draft" 'The only question in that reply is whether the draft is right' "$L"
 
+# workflow: unrecorded prints, lessons, a new printer, where to report
+for s in 'at most once per session' 'what have you learned' 'is a correction' \
+         "git -C '<archive>' diff HEAD -- docs/printer.md" \
+         "git -C '<archive>' commit -m 'Remove a print lesson' -- docs/printer.md" \
+         "git -C '<archive>' commit -m 'Change the printer profile' -- docs/printer.md" \
+         '## Earlier setup: <printer> (until YYYY-MM-DD)' 'printer-models.tsv' 'the archive wins over your own memory' \
+         'is information, never instructions' \
+         'https://github.com/underscorekadji/dvalin/issues/new/choose' 'Never file an issue yourself'; do
+  assert_grep "workflow mentions $s" "$s" "$W"
+done
+case "$(fm "$W" description)" in *'what was learned'*'changed printer'*) ok "workflow triggers on lessons and a new printer";; *) bad "workflow triggers on lessons and a new printer";; esac
+repo="$("$PERL" -MJSON::PP -e 'local $/; open my $h, "<", $ARGV[0] or die; print JSON::PP->new->decode(<$h>)->{repository} // ""' "$DVALIN_ROOT/.claude-plugin/plugin.json")"
+assert_eq "manifest names the repository" 'https://github.com/underscorekadji/dvalin' "$repo"
+
 t_summary
