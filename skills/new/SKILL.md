@@ -104,9 +104,10 @@ Then draft:
 
 - **Brief**: a short paragraph in place of the template's placeholder sentence: the problem, where it goes, the key constraints.
 - **Requirements**: one bullet per requirement, measurable where possible, with units (e.g. `- Fits a 6.2 mm (measured) phone case edge with a sliding fit`), in place of the template's empty `-`.
+- **Print settings**, only for an original design: fill the `Printer` and `Nozzle` rows from `docs/printer.md`, so the project says which setup it is made for. For a remix leave them empty: it wasn't designed for this printer.
 - Front matter, only when known: `material:` (e.g. `PETG`) and `source:` (keep `original`, or the URL and license of a remix). Keep each field's trailing comment. Don't touch `title:`, `created:` or `status:`.
 
-Show the draft and write it after the user agrees, with the Edit tool on that `README.md`. Leave the other sections (Parts, Print settings, Hardware) for later unless the user gives the values now.
+Show the draft and write it after the user agrees, with the Edit tool on that `README.md`. Leave the rest (Parts, the other Print settings, Hardware) for later unless the user gives the values now.
 
 ## Step 5: offer a commit
 

@@ -27,6 +27,7 @@ What problem it solves, where it goes, key constraints (dimensions, loads, matin
 
 | Setting | Value |
 |---------|-------|
+| Printer | |
 | Plate | |
 | Nozzle | |
 | Layer height | |

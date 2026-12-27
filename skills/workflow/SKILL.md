@@ -35,6 +35,10 @@ The user keeps their 3D printing projects in a Dvalin archive: one git repositor
 
 A new version N starts whenever the geometry changes after an export. N matches the LOG entry that describes it. Old versions stay as they are.
 
+## The setup of a model
+
+A model is made for one setup: printer, nozzle, material and layer height. When resuming a project, read `docs/printer.md` too and say which setup the model is for. For the newest exported version take it from Print settings in the project's `README.md`, for an older one from its own LOG entry. If that is empty, say that the setup is not recorded, and don't guess. If the setup differs from `docs/printer.md`, name both, and ask before you change the model.
+
 ## Start the skill, don't do it by hand
 
 When the user, in plain words:

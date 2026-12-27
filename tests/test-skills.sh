@@ -616,4 +616,13 @@ done
 if git grep -n -i "adopt" -- skills templates README.md CONTRIBUTING.md; then bad "no adopt promise left in shipped text"; else ok "no adopt promise left in shipped text"; fi
 assert_grep "setup: old-style archive gets a new archive elsewhere" "your old files stay where they are" "$U"
 
+# the setup of a model: printer, nozzle, material, layer height
+for f in "$W" "$F" "$D"; do
+  assert_grep "$(basename "$(dirname "$f")"): says which setup" 'which setup' "$f"
+done
+assert_grep "workflow never guesses a setup" 'the setup is not recorded' "$W"
+assert_grep "fdm-defaults ignores earlier setups" '## Earlier setup: <printer>' "$D"
+assert_grep "record's example names the printer" '**Print:** A1 mini, PETG, 0.4 mm nozzle' "$L"
+assert_grep "new fills the printer row" 'the `Printer` and `Nozzle` rows' "$N"
+
 t_summary

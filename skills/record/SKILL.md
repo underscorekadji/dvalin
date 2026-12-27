@@ -58,7 +58,7 @@ Propose the highest N found and confirm it with the user: they may be logging an
 Ask, one at a time, skipping what the user already said in this conversation:
 
 1. **Changed**: what changed since the previous version (for the first version: "First version.").
-2. **Print**: material, nozzle, layer height, walls, orientation on the plate, build plate, and any settings that mattered (supports, infill, brim, speed); time and grams if known; OK or FAIL. Pre-fill what you can from the README's Print settings table and `docs/printer.md`, and ask the user to confirm or correct, rather than asking for every value.
+2. **Print**: printer model, material, nozzle, layer height, walls, orientation on the plate, build plate, and any settings that mattered (supports, infill, brim, speed); time and grams if known; OK or FAIL. Pre-fill what you can from the README's Print settings table and `docs/printer.md`, and ask the user to confirm or correct, rather than asking for every value.
 3. **Result**: how it came out and how it fits or works, in the user's words. If it failed, help diagnose it briefly (cause and fix) before moving on.
 4. **Next**: what to change in the next version, or "done".
 
@@ -69,7 +69,7 @@ Draft the entry in this exact form: the header `## vN — YYYY-MM-DD` with an em
 
 **Changed:** Hook 2 mm thicker; 0.25 mm per side clearance on the rail.
 
-**Print:** PETG, 0.4 mm nozzle, 0.2 mm layers, 3 walls, upright on the back, Textured PEI, no supports; 1 h 10 min, 18 g — OK
+**Print:** A1 mini, PETG, 0.4 mm nozzle, 0.2 mm layers, 3 walls, upright on the back, Textured PEI, no supports; 1 h 10 min, 18 g — OK
 
 **Result:** Slides onto the rail with no play; the hook holds the 1.2 kg bag.
 

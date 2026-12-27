@@ -23,6 +23,7 @@ assert_eq "stdout is the project path" "$(to_mixed "$(real_dir "$p")")" "$out"
 for d in cad exports slicer images; do assert_file "has $d/.gitkeep" "$p/$d/.gitkeep"; done
 assert_grep "yaml title" 'title: "Desk Cable Clip"' "$p/README.md"
 assert_grep "created date" "created: $today" "$p/README.md"
+assert_grep "print settings name the printer" '| Printer | |' "$p/README.md"
 assert_grep "log heading" '# Desk Cable Clip' "$p/LOG.md"
 assert_grep "slug in LOG" 'desk-cable-clip-v1.step' "$p/LOG.md"
 if grep -q '{{' "$p/README.md" "$p/LOG.md"; then bad "leftover placeholders"; else ok "no leftover placeholders"; fi
