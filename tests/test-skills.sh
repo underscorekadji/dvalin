@@ -647,4 +647,8 @@ n="$(tr -d '\r' < "$L" | wc -c | tr -d ' ')"
 if [ "$n" -le 16000 ]; then ok "record stays short enough to survive compaction ($n)"; else bad "record is over 16000 bytes ($n)"; fi
 if grep -n 'Ask, one at a time' "$L"; then bad "record no longer asks field by field"; else ok "record no longer asks field by field"; fi
 
+# a failed print must start record, not a diagnosis by another skill; the draft ends with one question
+case "$(fm "$L" description)" in *'good or bad'*'it snapped'*) ok "record triggers on a failed print";; *) bad "record triggers on a failed print";; esac
+assert_grep "record asks one thing about the draft" 'The only question in that reply is whether the draft is right' "$L"
+
 t_summary

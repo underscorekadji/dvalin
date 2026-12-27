@@ -1,6 +1,6 @@
 ---
 name: record
-description: Record a 3D print result in a Dvalin project (a LOG entry, the project status, a calibrated fit when the print tested one), then offer to commit. Use when the user says how a printed version came out and it should go into the project history.
+description: Record a 3D print result in a Dvalin project (LOG entry, status, a calibrated fit or a lesson), then offer to commit. Use when the user says how a printed version came out, good or bad (it fits, it snapped, it warped), before any diagnosis, because that is part of the record.
 argument-hint: "[slug]"
 allowed-tools:
   - Bash(bash "${CLAUDE_PLUGIN_ROOT}/scripts/*)
@@ -62,10 +62,10 @@ Take the version the user named, else the newest exported one. The draft's heade
 - **Changed**: since the previous version ("First version." for the first).
 - **Print**: printer model, material, nozzle, layer height, walls, orientation, plate, settings that mattered, time and grams; then OK or FAIL. Printer and nozzle come from what the user said, else from `docs/printer.md`; the rest from this conversation or the README's Print settings. If those name another printer or nozzle, say so in the draft.
 - **Result**: how it came out, in the user's words. After a failure, add the likely cause.
-- **Next**: what to change in the next version, or "Done."
+- **Next**: what to change in the next version; "Done." after a plain "ok".
 - the new status (step 4), and a calibrated row or a lesson if step 5 gives one.
 
-A guess is a value that no file and no message states. Leave unknown Print values out. Mark a guess you need, such as the cause, `(assumed)`. Ask a question only when two causes would need different fixes.
+A guess is a value that no file and no message states. Leave unknown Print values out and don't ask for them. Mark a guess you need, such as the cause, `(assumed)`. Ask a question only when two causes would need different fixes.
 
 The entry has this exact form: `## vN — YYYY-MM-DD` with an em dash and today's date, then each field as its own paragraph:
 
@@ -81,7 +81,7 @@ The entry has this exact form: `## vN — YYYY-MM-DD` with an em dash and today'
 **Next:** Done.
 ```
 
-Show the draft in the conversation's language and ask for a yes. A yes accepts all of it, also the cause and the lesson. If the user doubts the cause, keep `(assumed)` on it and drop the lesson. After any correction, redo the row and the lesson and show the whole draft again.
+Show the draft in the conversation's language. The only question in that reply is whether the draft is right, unless step 5A needs a missing value. A yes accepts all of it, also the cause and the lesson. If the user doubts the cause, keep `(assumed)` on it and drop the lesson. After any correction, redo the row and the lesson and show the whole draft again.
 
 Then write `docs/printer.md` first, the README next. Write `LOG.md` last, so an interrupted recording still looks unrecorded; when you retry, skip what is already there. **Newest first**: insert the entry below the LOG intro (the title, the intro line and the HTML comment, which stays unchanged), above the first real `## v` entry, with a blank line before and after; with no entries yet, right after the comment's closing `-->`, or at the end of the file if the comment was removed.
 
@@ -91,7 +91,7 @@ Then write `docs/printer.md` first, the README next. Write `LOG.md` last, so an 
 
 ## Step 5: what carries over to other projects
 
-**A. A calibrated fit.** Only when the user said how a fit feels (two parts that press, slide or drop together, or a test coupon). A yes to the draft is not a description of the fit, and neither is "ok". If the part has a designed fit and the user said nothing about it, add one sentence after saving: "Tell me how the fit feels and I can save the clearance."
+**A. A calibrated fit.** Only when the user said how a fit feels (two parts that press, slide or drop together, or a test coupon). A yes to the draft is not a description of the fit, and neither is "ok". If the part has a designed fit and the user said nothing about it, don't bring it up in the draft. After saving, add one sentence: "Tell me how the fit feels and I can save the clearance."
 
 Put one row in the draft and fill **every column**. If a value is missing or a guess, ask for it together with the draft. No row if the print's printer or nozzle is not the one in `docs/printer.md`.
 
