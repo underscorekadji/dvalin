@@ -30,6 +30,10 @@ Every script defines `def run(_context: str)` and reports with `print()`. Don't 
 
 The `document` feature type of `fusion_mcp_execute` can save and close documents. Never save, close or rename a document unless the user asks for it.
 
+## Check the setup first
+
+Before you change an existing model, read Print settings in the project's `README.md` and the printer in `<archive>/docs/printer.md`. If the printer or nozzle differs, name both setups and ask which one the new version is for. Do this even if Fusion can't be reached.
+
 ## Check the connection first
 
 Make one harmless call: `fusion_mcp_read` with `{"queryType":"document","operation":"open"}`. It lists the open documents.

@@ -38,7 +38,7 @@ A new version N starts whenever the geometry changes after an export. N matches 
 
 ## The setup of a model
 
-A model is made for one setup: printer, nozzle, material and layer height. When resuming a project, read `docs/printer.md` too and say which setup the model is for. For the newest exported version take it from Print settings in the project's `README.md`, for an older one from its own LOG entry. If that is empty, say that the setup is not recorded, and don't guess. If the setup differs from `docs/printer.md`, name both, and ask before you change the model.
+A model is made for one setup: printer, nozzle, material and layer height. When resuming a project, say which setup the model is for. For the newest exported version take it from Print settings in the project's `README.md`, for an older one from its own LOG entry. If that is empty, say that the setup is not recorded, and don't guess. Before a change to the model, `dvalin:fusion-modeling` compares it with the current printer.
 
 If the newest exported version has no LOG entry, ask how it printed, at most once per session. "Not printed yet" is a fine answer.
 

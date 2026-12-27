@@ -665,4 +665,9 @@ case "$(fm "$W" description)" in *'what was learned'*'changed printer'*) ok "wor
 repo="$("$PERL" -MJSON::PP -e 'local $/; open my $h, "<", $ARGV[0] or die; print JSON::PP->new->decode(<$h>)->{repository} // ""' "$DVALIN_ROOT/.claude-plugin/plugin.json")"
 assert_eq "manifest names the repository" 'https://github.com/underscorekadji/dvalin' "$repo"
 
+# the setup is compared with the printer before the first change of an existing model
+assert_grep "fusion-modeling compares the setup first" 'Before you change an existing model' "$F"
+a="$(grep -n 'Before you change an existing model' "$F" | head -1 | cut -d: -f1)"; b="$(grep -n '^## Check the connection first' "$F" | cut -d: -f1)"
+if [ -n "$a" ] && [ -n "$b" ] && [ "$a" -lt "$b" ]; then ok "the setup check comes before the Fusion check"; else bad "the setup check comes before the Fusion check (${a:-none}, ${b:-none})"; fi
+
 t_summary
