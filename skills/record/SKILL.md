@@ -109,7 +109,7 @@ Show the row, then after the user agrees append it to the table under `## Calibr
 | Fit | Material | Nozzle | Layer | Walls | Orientation | Nominal | Clearance | Result | Date |
 ```
 
-Then, for a `worked:` row, say that it now overrides the default for that exact material, nozzle, layer height and fit type. If an earlier row has the same four values, point it out: when several rows match, the newest `worked:` row wins. Leave the old row as it is unless the user asks you to remove it.
+Then, for a `worked:` row, say that it now overrides the default for that exact material, nozzle, layer height and fit type. If an earlier row has the same four values, point it out: a `worked:` row stops counting once a later matching row says `failed:` at the same clearance; otherwise the newest `worked:` row wins. When the new row is `failed:` and cancels an older one, say so. Leave the old row as it is unless the user asks you to remove it.
 
 ## Step 6: commit (and push)
 

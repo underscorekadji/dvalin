@@ -353,9 +353,11 @@ for c in new record; do
   else ok "$c: no double-quoted commit message"; fi
 done
 # fdm-defaults: tie-break among matching calibrated rows, same Result convention as log
-for s in 'newest row whose Result starts with `worked:` wins' '`failed:`'; do
-  assert_grep "fdm-defaults mentions $s" "$s" "$D"
+for f in "$D" "$L"; do
+  assert_grep "$(basename "$(dirname "$f")"): a later failure cancels a worked row" 'later matching row says `failed:` at the same clearance' "$f"
 done
+assert_grep "fdm-defaults: the newest remaining worked row wins" 'newest `worked:` row that is left wins' "$D"
+assert_grep "fdm-defaults: another clearance cancels nothing" 'A failure at a different clearance cancels nothing' "$D"
 # LOG layout: the four fields are separate paragraphs, in log's example and in the template
 for f in "$L" "$DVALIN_ROOT/templates/project/LOG.md"; do
   if "$PERL" -0ne 'exit(/\*\*Changed:\*\*[^\n]*\n\n\*\*Print:\*\*[^\n]*\n\n\*\*Result:\*\*[^\n]*\n\n\*\*Next:\*\*/ ? 0 : 1)' "$f"; then

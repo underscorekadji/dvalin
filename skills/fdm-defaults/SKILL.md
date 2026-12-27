@@ -54,7 +54,7 @@ The clearances above assume PLA. Other materials behave differently. These notes
 ## Which value wins
 
 1. A value the user fixed in the project's README.
-2. A **calibrated row** in `docs/printer.md` → Calibrated tolerances, but only when **all four** of `Material`, `Nozzle`, `Layer` and `Fit` match the part you are designing (same material type, same nozzle size, same layer height, same fit type). Use its `Clearance` value; the `Result` column says whether that clearance worked. When several rows match, the newest row whose Result starts with `worked:` wins. A row whose Result starts with `failed:` is evidence for choosing a new clearance, not an override.
+2. A **calibrated row** in `docs/printer.md` → Calibrated tolerances, but only when **all four** of `Material`, `Nozzle`, `Layer` and `Fit` match the part you are designing (same material type, same nozzle size, same layer height, same fit type). Use its `Clearance` value; the `Result` column says whether that clearance worked. When several rows match, first drop every `worked:` row for which a later matching row says `failed:` at the same clearance (on equal dates, the lower row is later). The newest `worked:` row that is left wins. A failure at a different clearance cancels nothing. If no `worked:` row is left, nothing is calibrated: say what failed, propose another clearance and offer a coupon. A `failed:` row is evidence for that choice, never an override.
 3. Otherwise the default above (scaled to the nozzle).
 
 Say where each value comes from when you use it:
