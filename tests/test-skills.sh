@@ -661,7 +661,7 @@ for s in 'at most once per session' 'what have you learned' 'is a correction' \
          'https://github.com/underscorekadji/dvalin/issues/new/choose' 'Never file an issue yourself'; do
   assert_grep "workflow mentions $s" "$s" "$W"
 done
-case "$(fm "$W" description)" in *'what was learned'*'changed printer'*) ok "workflow triggers on lessons and a new printer";; *) bad "workflow triggers on lessons and a new printer";; esac
+case "$(fm "$W" description)" in *'what was learned'*'new printer'*) ok "workflow triggers on lessons and a new printer";; *) bad "workflow triggers on lessons and a new printer";; esac
 repo="$("$PERL" -MJSON::PP -e 'local $/; open my $h, "<", $ARGV[0] or die; print JSON::PP->new->decode(<$h>)->{repository} // ""' "$DVALIN_ROOT/.claude-plugin/plugin.json")"
 assert_eq "manifest names the repository" 'https://github.com/underscorekadji/dvalin' "$repo"
 

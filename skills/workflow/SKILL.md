@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: The workflow of a Dvalin 3D-print archive (brief, CAD, export, slicing, print log), its naming rules and engineering-partner stance. Use when continuing, planning or discussing a printed part, or when the user asks what was learned from prints, wants a lesson forgotten, or changed printer or nozzle.
+description: The workflow of a Dvalin 3D-print archive (brief, CAD, export, slicing, print log), naming rules and engineering-partner stance. Use when continuing, planning or discussing a printed part, or when the user asks what was learned from prints, wants a lesson forgotten, or has a new printer or nozzle.
 user-invocable: false
 ---
 
