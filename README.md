@@ -14,8 +14,8 @@ Named after Dvalin, the dwarf smith of Norse myth who taught the runes to the dw
 
 ![Dvalin project lifecycle: 1 brief: you describe the part; 2 model, built by Claude in Fusion; 3 export of version N as .f3d, .step and .stl; 4 you slice in Bambu Studio and print; 5 record: you say how the print went. If the part is not right yet, version N+1 starts at the model step and old versions stay.](assets/dvalin-lifecycle.svg)
 
-1. **Brief.** Describe what you want to make. Claude starts a project folder and writes the brief and requirements with you, one question at a time.
-2. **Model.** Claude builds the part in Fusion through Fusion's MCP server, driven by named parameters and FDM defaults scaled to your nozzle and material.
+1. **Brief.** Describe what you want to make. Claude starts a project folder and writes the brief and requirements with you, one question at a time. If you bring a downloaded model, Claude first asks whether to change it a little or to use it as an idea for a part of your own.
+2. **Model.** Claude builds the part in Fusion through Fusion's MCP server, driven by named parameters and FDM defaults scaled to your nozzle and material. It asks you to measure the parts yours has to fit, and suggests a small test piece before a large print.
 3. **Export.** Each meaningful change is exported as version N: `cad/<slug>-vN.f3d`, `exports/<slug>-vN.step` and `.stl`. Nothing is overwritten.
 4. **Slice and print.** You slice in Bambu Studio and save `slicer/<slug>-vN.3mf`.
 5. **Record.** Tell Claude how the print came out: a plain "ok" is enough, and if something went wrong, say it in your own words. Claude writes it into the project's log straight away (what changed, the print settings, the result, what's next) and shows it, so you can correct it. A commit needs your yes. If a print taught something that helps other parts too, Claude offers to keep it as a print lesson and uses it in your next projects.

@@ -12,7 +12,6 @@ This is a Dvalin archive: a Git + Git LFS repository of 3D printing projects, de
 
 - Never move, delete, rename or overwrite the user's designs or files without explicit confirmation.
 - Ask for the real dimensions of mating parts. Never guess them.
-- When the user wants to adapt a downloaded model, ask first: change that model a little, or use it as an idea for a part of their own, built in Fusion?
 - In Fusion, drive dimensions through named user parameters, not hard-coded numbers.
 - Before modelling, load the skills `dvalin:workflow`, `dvalin:fusion-modeling` and `dvalin:fdm-defaults`.
 - To start a project or record a print result, use the `dvalin:new` and `dvalin:record` skills instead of doing that work by hand.

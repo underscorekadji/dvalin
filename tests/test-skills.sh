@@ -694,7 +694,7 @@ for s in 'ask which one the new version is for' 'Write only values that the user
 done
 
 # somebody else's model: ask what the user wants before choosing a tool; measured parts and a test piece before a full print
-for f in "$W" "$N" "$DVALIN_ROOT/templates/archive/CLAUDE.md"; do
+for f in "$W" "$N"; do
   assert_grep "$(basename "$(dirname "$f")"): asks what a borrowed model is for" 'change that model a little, or use it as an idea' "$f"
 done
 for s in 'before you choose a tool' 'built in Fusion with named parameters' 'no editable design' 'offer again to rebuild'; do
