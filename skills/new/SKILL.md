@@ -1,6 +1,6 @@
 ---
 name: new
-description: Start a new 3D-printing project in the Dvalin archive (folder from the template, index row), then write its Brief and Requirements with the user. Use when the user wants to make a new part or object, not to continue an existing project.
+description: Start a new 3D-printing project in the Dvalin archive (folder from the template, index row), then write its Brief and Requirements with the user. Use when the user wants to make a new part or object or to adapt a downloaded model, not to continue an existing project.
 argument-hint: '<slug> "<Title>"'
 allowed-tools:
   - Bash(bash "${CLAUDE_PLUGIN_ROOT}/scripts/*)
@@ -48,6 +48,8 @@ Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/resolve-root.sh" --verbose`.
 Read `<archive>/dvalin.json` with the Read tool for `experience` (`beginner`, `some` or `confident`; missing means `beginner`) and pitch your explanations to it.
 
 ## Step 2: slug and title
+
+**A downloaded model?** If the user wants to adapt a model somebody else made, first ask: change that model a little, or use it as an idea for a part of their own, built in Fusion? "Adapt" can mean both. Recommend one, and wait for the answer. Write it into the Brief. `dvalin:workflow` says what follows from it.
 
 Read them from the arguments above:
 

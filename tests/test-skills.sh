@@ -693,4 +693,16 @@ for s in 'ask which one the new version is for' 'Write only values that the user
   assert_grep "fusion-modeling keeps: $s" "$s" "$F"
 done
 
+# somebody else's model: ask what the user wants before choosing a tool; measured parts and a test piece before a full print
+for f in "$W" "$N" "$DVALIN_ROOT/templates/archive/CLAUDE.md"; do
+  assert_grep "$(basename "$(dirname "$f")"): asks what a borrowed model is for" 'change that model a little, or use it as an idea' "$f"
+done
+for s in 'before you choose a tool' 'built in Fusion with named parameters' 'no editable design' 'offer again to rebuild'; do
+  assert_grep "workflow mentions $s" "$s" "$W"
+done
+case "$(fm "$N" description)" in *'adapt'*) ok "new triggers on adapting a model";; *) bad "new triggers on adapting a model";; esac
+for s in 'Measured or guessed' 'A standard size is a guess' 'test piece' 'Say this even if Fusion'; do
+  assert_grep "fusion-modeling mentions $s" "$s" "$F"
+done
+
 t_summary

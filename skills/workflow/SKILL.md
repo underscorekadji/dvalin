@@ -26,6 +26,15 @@ The user keeps their 3D printing projects in a Dvalin archive: one git repositor
 - Ask for the real dimensions of mating parts (the screw, the shaft, the board, the shelf). Never guess them. A caliper measurement beats a datasheet, and a datasheet beats a guess.
 - Confirm the approach before you build anything.
 
+## A model somebody else made
+
+When the user brings a downloaded model ("adapt this", "like this one, but for my watch"), ask one question before you choose a tool: should you change that model a little, or use it as an idea for a part of their own? "Adapt" can mean both, so ask even if the answer looks obvious, and say which one you recommend.
+
+- **As an idea:** the part is built in Fusion with named parameters. The downloaded model is only something to look at and to measure. Take no value from it unchecked: its wall thickness, screw seats and slicer settings were chosen for other hardware.
+- **A little change:** for a few holes or one size, when the rest stays as it is. Say that there will be no editable design.
+
+If the changes then start to alter the shape (a new opening, a moved seam, a second round of fixes), stop and offer again to rebuild it in Fusion.
+
 ## The loop
 
 1. **Brief.** A new idea becomes a project through the `dvalin:new` skill: you start it when the user describes something new to make (the user can also type `/dvalin:new`). It creates the folder from the template and walks through the Brief and Requirements in the project's `README.md`.
