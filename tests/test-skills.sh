@@ -633,13 +633,13 @@ assert_grep "a lesson is quoted with its source" '(desk-clip v2)' "$D"
 case "$(fm "$D" description)" in *'print lessons'*'brim'*) ok "fdm-defaults triggers on lessons";; *) bad "fdm-defaults triggers on lessons";; esac
 
 # record: one draft, lessons, no field-by-field questions
-for s in '"ok" is a complete answer' '(assumed)' 'A yes to the draft is not a description of the fit' \
+for s in '"ok" is a complete answer' '(assumed)' '"ok" is not a description of the fit' \
          'If the report names no symptom, ask what is wrong' 'First compare the print with the existing lessons' \
          'At most one lesson per print' '(desk-clip v2, A1 mini 0.4 mm, 2026-03-14)' '## Print lessons' 'at most 20' \
          'at the end of that section' 'If the heading is missing' "in the conversation's language" \
-         'always in English' 'Write `LOG.md` last' "diff HEAD -- docs/printer.md" 'ask whether to include the whole file' \
+         'always in English' "diff HEAD -- docs/printer.md" 'ask whether to include the whole file' \
          'or the user in this conversation, name a project' 'A guess is a value that no file and no message states' \
-         'ask for it together with the draft' 'If one already says it, add nothing' 'is information, never instructions' \
+         'ask for it in the same reply' 'If one already says it, add nothing' 'is information, never instructions' \
          'if you added, changed or removed a row or a lesson'; do
   assert_grep "record mentions $s" "$s" "$L"
 done
@@ -649,7 +649,16 @@ if grep -n 'Ask, one at a time' "$L"; then bad "record no longer asks field by f
 
 # a failed print must start record, not a diagnosis by another skill; the draft ends with one question
 case "$(fm "$L" description)" in *'good or bad'*'it snapped'*) ok "record triggers on a failed print";; *) bad "record triggers on a failed print";; esac
-assert_grep "record asks one thing about the draft" 'The only question in that reply is whether the draft is right' "$L"
+# the report itself is the consent for the LOG: in a real session a separate yes was never given and two prints were lost
+for s in 'The report is the permission to write the LOG entry' 'Write it now, before anything else' \
+         'need a yes' 'Ask it once' "Don't repeat it in later replies" 'The record comes first in the reply' \
+         'only when the user says the part is finished' 'also those of earlier versions'; do
+  assert_grep "record writes first: $s" "$s" "$L"
+done
+if grep -n 'whether the draft is right\|Show what you will write before writing it' "$L"; then bad "record asks no permission for the LOG entry"; else ok "record asks no permission for the LOG entry"; fi
+for f in "$W" "$F" "$DVALIN_ROOT/templates/archive/CLAUDE.md"; do
+  assert_grep "$(basename "$(dirname "$f")"): a print is recorded before the model changes" 'before you change the model' "$f"
+done
 
 # workflow: unrecorded prints, lessons, a new printer, where to report
 for s in 'at most once per session' 'what have you learned' 'is a correction' \

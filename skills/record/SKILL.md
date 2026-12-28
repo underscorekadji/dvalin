@@ -10,7 +10,7 @@ allowed-tools:
 
 # Record a print
 
-The user printed a version of a project and wants to record how it went. This is where the project's history builds up, also for users who never use git themselves. Speak plainly, prefer one draft to questions, keep it short, and follow the user's language in the conversation. Files in the archive are written in English unless the user prefers otherwise.
+The user printed a version of a project and wants to record how it went. This is where the project's history builds up, also for users who never use git themselves. Speak plainly, write rather than ask, keep it short, and follow the user's language in the conversation. Files in the archive are written in English unless the user prefers otherwise.
 
 Arguments: $ARGUMENTS
 
@@ -21,8 +21,8 @@ The user may type `/dvalin:record [slug]`, or Claude starts this skill when the 
 - Call scripts exactly as `bash "${CLAUDE_PLUGIN_ROOT}/scripts/<name>.sh" <args>`, the path in double quotes, each as its own Bash call: no `cd`, `&&`, pipes or variables around it. The archive path goes as one argument in **single quotes**.
 - Find files with the Glob tool and read them with the Read tool, not with shell pipes.
 - Archive files (`README.md`, `LOG.md`, `docs/printer.md`) are edited only with the Edit tool, never with python, perl, sed or a shell redirect.
-- Never move, rename, delete or overwrite the user's designs or files (CAD, exports, slicer projects, photos). Never change an existing LOG entry, calibrated row or lesson unless the user says it is wrong and agrees to the correction.
-- Show what you will write before writing it. Nothing is committed or pushed without the user's yes. Never stage with `git add -A` or `git add .`.
+- Never move, rename, delete or overwrite the user's designs or files (CAD, exports, slicer projects, photos). Never change an existing LOG entry, calibrated row or lesson unless the user says it is wrong.
+- **The report is the permission to write the LOG entry** and the README status and material. Don't ask for it. A calibrated row, a lesson, a commit and a push need a yes. Never stage with `git add -A` or `git add .`.
 
 **Exit codes** (all scripts): 0 ok; 1 error with a `dvalin: error: …` message (show it in plain words and stop); 2 usage (a bug in this skill's call: show the call and the message, stop); 3 not found (an archive, or a key that isn't set); 4 refused for safety (explain, never work around it).
 
@@ -53,19 +53,18 @@ Glob `<archive>/projects/<slug>/cad/<slug>-v*` and `<archive>/projects/<slug>/ex
 
 Real LOG entries are the `## vN — …` headings **outside** the HTML comment at the top of `LOG.md`.
 
-Take the version the user named, else the newest exported one. The draft's header shows it, so don't ask separately. A second print of a logged version gets a new entry of its own. If the user adds to or corrects a print that is already logged (how the fit feels, a wrong value), that is not a new print: draft only the new row or the corrected line, write it after a yes, and go to step 6. Ask only if there are no versioned files (suggest v1 if the LOG is empty). Versions exported but never printed need no entry.
+Take the version the user named, else the newest exported one. The entry's header shows it, so don't ask separately. A second print of a logged version gets a new entry of its own. If the user adds to or corrects a print that is already logged (how the fit feels, a wrong value), that is not a new print: correct only that line, show it, and go to step 5. Ask only if there are no versioned files (suggest v1 if the LOG is empty). Versions exported but never printed need no entry.
 
-## Step 3: one draft
+## Step 3: write the entry
 
-"ok" is a complete answer. If something went wrong, the user says it in their own words. If the report names no symptom, ask what is wrong. Otherwise ask nothing yet: reply with **one draft** that holds everything you will write:
+"ok" is a complete answer. If something went wrong, the user says it in their own words. If the report names no symptom, ask what is wrong. Otherwise ask nothing. **Write it now, before anything else**: before measuring, diagnosing further or planning the next version, also in the middle of a long design conversation. The fields:
 
 - **Changed**: since the previous version ("First version." for the first).
-- **Print**: printer model, material, nozzle, layer height, walls, orientation, plate, settings that mattered, time and grams; then OK or FAIL. Printer and nozzle come from what the user said, else from `docs/printer.md`; the rest from this conversation or, for the newest exported version only, the README's Print settings. If those name another printer or nozzle, say so in the draft.
+- **Print**: printer model, material, nozzle, layer height, walls, orientation, plate, settings that mattered, time and grams; then OK or FAIL. Printer and nozzle come from what the user said, else from `docs/printer.md`; the rest from this conversation or, for the newest exported version only, the README's Print settings. If those name another printer or nozzle, say so in the reply.
 - **Result**: how it came out, in the user's words. After a failure, add the likely cause.
-- **Next**: what to change in the next version; "Done." after a plain "ok".
-- the new status (step 4), and a calibrated row or a lesson if step 5 gives one.
+- **Next**: what to change in the next version; "Nothing planned." after a plain "ok".
 
-A guess is a value that no file and no message states. Leave unknown Print values out and don't ask for them. Mark a guess you need, such as the cause, `(assumed)`. Ask a question only when two causes would need different fixes.
+A guess is a value that no file and no message states. Leave unknown Print values out and don't ask for them. Mark a guess you need, such as the cause, `(assumed)`. If two causes fit, name both.
 
 The entry has this exact form: `## vN — YYYY-MM-DD` with an em dash and today's date, then each field as its own paragraph:
 
@@ -81,19 +80,21 @@ The entry has this exact form: `## vN — YYYY-MM-DD` with an em dash and today'
 **Next:** Done.
 ```
 
-Show the draft in the conversation's language. The only question in that reply is whether the draft is right, unless step 5A needs a missing value. A yes accepts all of it, also the cause and the lesson. `(assumed)` stays in the LOG unless the user confirms that value in their own words. If the user doubts the cause, drop the lesson. After any correction, redo the row and the lesson and show the whole draft again.
-
-Then write `docs/printer.md` first, the README next. Write `LOG.md` last, so an interrupted recording still looks unrecorded; when you retry, skip what is already there. **Newest first**: insert the entry below the LOG intro (the title, the intro line and the HTML comment, which stays unchanged), above the first real `## v` entry, with a blank line before and after; with no entries yet, right after the comment's closing `-->`, or at the end of the file if the comment was removed.
+`(assumed)` stays in the LOG unless the user confirms that value in their own words. **Newest first**: insert the entry below the LOG intro (the title, the intro line and the HTML comment, which stays unchanged), above the first real `## v` entry, with a blank line before and after; with no entries yet, right after the comment's closing `-->`, or at the end of the file if the comment was removed.
 
 ## Step 4: status
 
-`status` in the README front matter is one of `idea`, `designing`, `printing`, `done`, `abandoned`. A logged print usually means `printing` while iterating, `done` when Next says it's finished, `abandoned` if the user gives up. Change only the value; the line keeps its trailing comment. If `material:` is empty, fill it with this print's material.
+`status` in the README front matter is one of `idea`, `designing`, `printing`, `done`, `abandoned`. A logged print usually means `printing` while iterating, `done` only when the user says the part is finished, `abandoned` if the user gives up. Change only the value; the line keeps its trailing comment. If `material:` is empty, fill it with this print's material.
 
-## Step 5: what carries over to other projects
+## Step 5: the reply, and what carries over to other projects
 
-**A. A calibrated fit.** Only when the user said how a fit feels (two parts that press, slide or drop together, or a test coupon). A yes to the draft is not a description of the fit, and neither is "ok". If the part has a designed fit and the user said nothing about it, don't bring it up in the draft. After saving, add one sentence: "Tell me how the fit feels and I can save the clearance."
+The record comes first in the reply, in the conversation's language: "Recorded in LOG.md", then the entry in short with every `(assumed)` value, so the user can correct it. Then one question that covers all that needs a yes: the row or the lesson if A or B gives one, and the commit (step 6). Ask it once. Don't repeat it in later replies: the user may care more about the next version. The plan and the questions for that version come after it.
 
-Put one row in the draft and fill **every column**. If a value is missing or a guess, ask for it together with the draft. If the print came from another printer than the one in `docs/printer.md`, add no row and say why.
+After a yes, write the row or the lesson, then commit. If the user corrects the entry, fix it right away and redo the row and the lesson. If the user doubts the cause, drop the lesson.
+
+**A. A calibrated fit.** Only when the user said how a fit feels (two parts that press, slide or drop together, or a test coupon). "ok" is not a description of the fit. If the part has a designed fit and the user said nothing about it, add only one sentence: "Tell me how the fit feels and I can save the clearance."
+
+Show one row and fill **every column**. If a value is missing or a guess, ask for it in the same reply. If the print came from another printer than the one in `docs/printer.md`, add no row and say why.
 
 | Column | Form | Example |
 |---|---|---|
@@ -120,7 +121,7 @@ Say what the row changes: a `worked:` row overrides the default for that materia
 
 **B. A lesson.** First compare the print with the existing lessons in `docs/printer.md`. If one already says it, add nothing. If the print contradicts one, or its advice was followed and failed, show both and offer to change or remove it.
 
-Otherwise offer a new lesson only if all of this holds: the print failed or surprised the user; the draft names a cause that fits what the user saw, not one from a web page or a remix file; it matters for a different part; no calibrated row says it. At most one lesson per print, on one line:
+Otherwise offer a new lesson only if all of this holds: the print failed or surprised the user; the entry names a cause that fits what the user saw, not one from a web page or a remix file; it matters for a different part; no calibrated row says it. At most one lesson per print, on one line:
 
 ```
 - PETG, small clips on Textured PEI: came off the plate with a 3 mm brim. Use an 8 mm brim. (desk-clip v2, A1 mini 0.4 mm, 2026-03-14)
@@ -139,10 +140,10 @@ Only for a slug that passed the check in step 1; otherwise skip this step as des
    ```
 
    Files that `.gitignore` excludes (G-code, video) don't appear, and they stay out; never use `git add -f`. Don't edit `.gitattributes`.
-2. Build the path list from that output only: the project's changed files (the LOG, the README, new files in `cad/`, `exports/`, `slicer/` and `images/`) and `docs/printer.md` if you added, changed or removed a row or a lesson. Nothing from other projects. If the project was never committed (the user declined the commit `new` offered), the whole folder shows up as new, including its empty `.gitkeep` files: include them all. A binary file of a type the archive's `.gitattributes` doesn't send to Git LFS (e.g. a `.pdf` or `.zip`) would go into git as a plain file: point it out and include it only if the user says so. Check its size (`ls -l '<archive>/<path>'`) and warn when it is over 10 MB: GitHub warns at 50 MB and rejects files over 100 MB. Put each path in **single quotes**; a name that contains `'` is left out with a note to rename it.
+2. Build the path list from that output only: the project's changed files (the LOG, the README, new files in `cad/`, `exports/`, `slicer/` and `images/`, also those of earlier versions that were never committed) and `docs/printer.md` if you added, changed or removed a row or a lesson. Nothing from other projects. If the project was never committed (the user declined the commit `new` offered), the whole folder shows up as new, including its empty `.gitkeep` files: include them all. A binary file of a type the archive's `.gitattributes` doesn't send to Git LFS (e.g. a `.pdf` or `.zip`) would go into git as a plain file: point it out and include it only if the user says so. Check its size (`ls -l '<archive>/<path>'`) and warn when it is over 10 MB: GitHub warns at 50 MB and rejects files over 100 MB. Put each path in **single quotes**; a name that contains `'` is left out with a note to rename it.
    **The printer profile.** Before you include it, look at `git -C '<archive>' diff HEAD -- docs/printer.md`. If it shows more than what you wrote in this session, or nothing or `bad revision` (the file was never committed), say so and ask whether to include the whole file.
    **The project index.** If `new` added this project's row to the archive `README.md` and it was never committed, include it: when `git -C '<archive>' status --short -- README.md` shows it modified, look at `git -C '<archive>' diff README.md`. If the diff only adds rows to the project index table (lines starting with `|` between `<!-- project-index:start -->` and `<!-- project-index:end -->`, nothing removed or changed), add `README.md` to the path list. Otherwise mention that the archive `README.md` has other changes and leave it out.
-3. Show the exact commands with today's version and ask before running them:
+3. In the question of step 5, name what goes in ("v3 to v6 and the LOG"). After the yes, run:
 
    ```
    git -C '<archive>' add 'projects/<slug>/LOG.md' 'projects/<slug>/README.md' 'projects/<slug>/cad/<slug>-v3.f3d' 'docs/printer.md'

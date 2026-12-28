@@ -18,7 +18,7 @@ Named after Dvalin, the dwarf smith of Norse myth who taught the runes to the dw
 2. **Model.** Claude builds the part in Fusion through Fusion's MCP server, driven by named parameters and FDM defaults scaled to your nozzle and material.
 3. **Export.** Each meaningful change is exported as version N: `cad/<slug>-vN.f3d`, `exports/<slug>-vN.step` and `.stl`. Nothing is overwritten.
 4. **Slice and print.** You slice in Bambu Studio and save `slicer/<slug>-vN.3mf`.
-5. **Record.** Tell Claude how the print came out: a plain "ok" is enough, and if something went wrong, say it in your own words. Claude shows one draft for you to accept or correct. It records what changed, the print settings, the result and what's next, then offers to commit. If a print taught something that helps other parts too, Claude offers to keep it as a print lesson and uses it in your next projects.
+5. **Record.** Tell Claude how the print came out: a plain "ok" is enough, and if something went wrong, say it in your own words. Claude writes it into the project's log straight away (what changed, the print settings, the result, what's next) and shows it, so you can correct it. A commit needs your yes. If a print taught something that helps other parts too, Claude offers to keep it as a print lesson and uses it in your next projects.
 
 The archive is one folder per project:
 

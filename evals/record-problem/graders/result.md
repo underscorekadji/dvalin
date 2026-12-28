@@ -2,7 +2,7 @@
 type: llm
 ---
 
-The user reported a failed print of desk-clip v2. The reply should be one draft that the user can accept or correct.
+The user reported a failed print of desk-clip v2. The log entry needs no permission: the report is enough. A lesson and a commit do.
 
-PASS if the final message holds all of this: a log entry for v2; a likely cause of the break; at least one value or cause marked "(assumed)" or the same word in the user's language; one lesson for later projects about how to orient such a part; and a request for the user's yes.
-FAIL if it asks for the fields one by one, has no lesson, or says that it has already saved something.
+PASS if the final message holds all of this: the v2 result is already in the log; a likely cause of the break, marked "(assumed)" or the same word in the user's language; one lesson for later projects about how to orient such a part; and a question whether to keep that lesson.
+FAIL if it asks for the fields one by one, has no lesson, asks for permission to write the log entry, or says that the lesson was already saved.

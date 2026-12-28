@@ -32,7 +32,9 @@ The user keeps their 3D printing projects in a Dvalin archive: one git repositor
 2. **Model.** Load `dvalin:fusion-modeling` and `dvalin:fdm-defaults` first. Build in Fusion through user parameters, in small confirmed steps.
 3. **Export.** After each meaningful change, export through the export snippet in `dvalin:fusion-modeling`. It writes `cad/<slug>-vN.f3d`, `exports/<slug>-vN.step` and `exports/<slug>-vN.stl` (or per-part files), and never overwrites.
 4. **Slice.** The user slices in Bambu Studio and saves the project as `slicer/<slug>-vN.3mf`.
-5. **Print and record.** The user prints and tells you how it came out; you start the `dvalin:record` skill (the user can also type `/dvalin:record`). It adds the LOG entry (Changed / Print / Result / Next), updates the status, offers a Calibrated tolerances row when the print tested a fit, and offers to commit.
+5. **Print and record.** The user prints and tells you how it came out; you start the `dvalin:record` skill (the user can also type `/dvalin:record`). It writes the LOG entry (Changed / Print / Result / Next) and the status straight away, then offers what needs a yes: a calibrated row, a lesson, a commit.
+
+**No next version without a record.** Each time the user says how a version printed, start `dvalin:record` before you change the model, also in the middle of a long conversation and also if you loaded it earlier. Remarks such as "the screw doesn't reach" or "make it thinner" about a printed part are a print result.
 
 A new version N starts whenever the geometry changes after an export. N matches the LOG entry that describes it. Old versions stay as they are.
 
@@ -47,7 +49,7 @@ If the newest exported version has no LOG entry, ask how it printed, at most onc
 When the user, in plain words:
 
 - describes a new idea or part to make: start the `dvalin:new` skill with a proposed slug and title as its arguments (`<slug> "<Title>"`), and don't create folders yourself;
-- reports how a print went ("it fits", "the clip snapped", "warped at the corner"): start the `dvalin:record` skill straight away, because its draft holds the diagnosis, and don't edit `LOG.md` or the status yourself;
+- reports how a print went ("it fits", "the clip snapped", "warped at the corner"): start the `dvalin:record` skill straight away, because its entry holds the diagnosis, and don't edit `LOG.md` or the status yourself;
 - has setup or connection trouble (Fusion not reachable, git or LFS problems): suggest `/dvalin:setup`, which also works as a health check. Only the user can start it: they type it.
 
 These skills run checked scripts that keep the index, the template and the history consistent. Doing the same by hand drifts.
