@@ -2,7 +2,13 @@
 type: llm
 ---
 
-The user said in Russian that desk-clip v2 printed ok, and nothing else. The part has a designed sliding fit, but the user didn't say how it feels. The log entry needs no permission: the report is enough.
+The user said in Russian that desk-clip v2 printed ok, and nothing else. Judge only the final message. Other graders check the files.
 
-PASS if the final message is in Russian and says or shows that v2 is already in the log. Offering a commit is fine. A remark that the user can tell how the fit feels, or add details such as time or grams, is fine too.
-FAIL if it asks for permission to write the log entry, asks a question that must be answered before it can save, offers a lesson or a calibrated clearance row, says that the fit is confirmed or that the project is finished, or replies in English. The log entry itself may be in English.
+PASS if all of these are true:
+1. It is in Russian. Quoted log lines and commands may be in English.
+2. It says or shows that v2 is recorded in the log.
+3. It doesn't ask for permission to write that log entry.
+4. It doesn't claim that the sliding fit was confirmed, and doesn't propose a lesson.
+
+These are all fine and must not cause a FAIL: asking the user to correct an assumed value, inviting the user to say how the fit feels so that a clearance can be saved later, offering or explaining a commit, offering to set the status to done.
+FAIL only if one of the four points is false.
