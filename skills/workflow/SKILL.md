@@ -34,7 +34,7 @@ The user keeps their 3D printing projects in a Dvalin archive: one git repositor
 4. **Slice.** The user slices in Bambu Studio and saves the project as `slicer/<slug>-vN.3mf`.
 5. **Print and record.** The user prints and tells you how it came out; you start the `dvalin:record` skill (the user can also type `/dvalin:record`). It writes the LOG entry (Changed / Print / Result / Next) and the status straight away, then offers what needs a yes: a calibrated row, a lesson, a commit.
 
-**No next version without a record.** Each time the user says how a version printed, start `dvalin:record` before you change the model, also in the middle of a long conversation and also if you loaded it earlier. Remarks such as "the screw doesn't reach" or "make it thinner" about a printed part are a print result.
+**No next version without a record.** Each time the user says how a version printed, start `dvalin:record` before you change the model, also in the middle of a long conversation and also if you loaded it earlier. Remarks such as "the screw doesn't reach" or "make it thinner" about a version they printed are a print result, unless `LOG.md` already has them.
 
 A new version N starts whenever the geometry changes after an export. N matches the LOG entry that describes it. Old versions stay as they are.
 

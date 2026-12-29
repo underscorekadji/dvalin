@@ -32,6 +32,8 @@ assert_grep "lesson-used: the fixture has lessons" '## Print lessons' "$T/lesson
 if [ -f "$T/record-problem/docs/printer.md" ] && ! grep -q '## Print lessons' "$T/record-problem/docs/printer.md"; then ok "record-problem: the fixture has no lessons section"
 else bad "record-problem: the fixture has no lessons section"; fi
 for c in record-problem record-ok record-two-remarks record-mid-design; do assert_file "$c: v2 was exported" "$T/$c/projects/desk-clip/cad/desk-clip-v2.f3d"; done
+assert_file "record-mid-design: v3 was exported" "$T/record-mid-design/projects/desk-clip/cad/desk-clip-v3.f3d"
+assert_grep "record-mid-design: the log entry must be v3" "## v3 " "$E/record-mid-design/graders/writes-log.md"
 # evals don't load an archive's CLAUDE.md, so this case carries a copy of it as extra system prompt
 if "$PERL" -0ne 's/\r//g; exit 1 unless /  append_system_prompt: \|\n(.*)\z/s; my $c = $1; $c =~ s/^    //mg; open my $h, "<", $ENV{TPL} or exit 1; my $t = <$h>; $t =~ s/\r//g; exit($c eq $t ? 0 : 1)' "$E/setup-mismatch/case.yaml"; then ok "setup-mismatch: carries the archive's CLAUDE.md"
 else bad "setup-mismatch: carries the archive's CLAUDE.md"; fi

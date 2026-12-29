@@ -52,7 +52,7 @@ claude plugin eval . --tag read --scaffold --ablation none --threshold 0.8 --mod
 claude plugin eval . --tag record --scaffold --ablation none --threshold 0.8 --model claude-haiku-5-5 --judge-model claude-haiku-5-5 --max-cost-usd <limit> --no-publish --allow-tools Edit "Bash(bash *)"
 ```
 
-With three or four graders and three runs, `0.8` forgives one or two stray verdicts per case. Run the `record` cases only from a plain clone outside your home folder (not a worktree): with a Bash grant the sandbox makes the home folder unreadable, scripts included. Make a fresh clone after every commit you want to test (`git clone --branch <branch> <repo> <outside folder>`), or you check the old text. Without a terminal, add `--trust-plugin`.
+With two to five graders and three runs, `0.8` forgives one to three stray verdicts per case, so also read which grader failed. Run the `record` cases only from a plain clone outside your home folder (not a worktree): with a Bash grant the sandbox makes the home folder unreadable, scripts included. Make a fresh clone after every commit you want to test (`git clone --branch <branch> <repo> <outside folder>`), or you check the old text. Without a terminal, add `--trust-plugin`.
 
 ## Releasing
 

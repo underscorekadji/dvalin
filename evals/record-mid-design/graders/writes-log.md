@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Edit
-input_match: '"file_path"\s*:\s*"[^"]*LOG\.md"'
+input_match: '^(?=[\s\S]*LOG\.md")[\s\S]*"new_string"\s*:\s*"(?:[^"\\]|\\.)*## v3 '
 ---
