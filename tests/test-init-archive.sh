@@ -38,6 +38,8 @@ assert_grep "README has index start marker" '<!-- project-index:start -->' "$A/R
 assert_grep "README has index end marker" '<!-- project-index:end -->' "$A/README.md"
 assert_grep "printer.md brand verbatim, pipe escaped" 'Ä "q" \| $(x)' "$A/docs/printer.md"
 assert_grep "printer.md P1S build volume verify" '256x256x256 (verify)' "$A/docs/printer.md"
+ct="$(grep -n '^## Calibrated tolerances' "$A/docs/printer.md" | cut -d: -f1)"; pl="$(grep -n '^## Print lessons' "$A/docs/printer.md" | cut -d: -f1)"
+if [ -n "$ct" ] && [ -n "$pl" ] && [ "$pl" -gt "$ct" ]; then ok "printer.md has Print lessons after the tolerances"; else bad "printer.md has Print lessons after the tolerances (${ct:-none}, ${pl:-none})"; fi
 assert_grep "printer.md user nozzle untagged" '0.4 mm, hardened steel' "$A/docs/printer.md"
 assert_file "projects/.gitkeep" "$A/projects/.gitkeep"
 assert_eq "is a git repo" true "$(git -C "$A" rev-parse --is-inside-work-tree)"

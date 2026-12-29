@@ -31,3 +31,7 @@ Values not listed here fall back to the defaults in the `dvalin:fdm-defaults` sk
 
 | Fit | Material | Nozzle | Layer | Walls | Orientation | Nominal | Clearance | Result | Date |
 |-----|----------|--------|-------|-------|-------------|---------|-----------|--------|------|
+
+## Print lessons
+
+What earlier prints taught, one line each, at most 20. `/dvalin:record` offers new ones.

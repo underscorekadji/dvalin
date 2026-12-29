@@ -44,6 +44,16 @@ claude plugin validate .
 
 `tests/run.sh` runs every `tests/test-*.sh`. CI runs it on macOS (`/bin/bash` 3.2) and on Windows Git Bash, with `core.autocrlf=true` as on a typical Windows machine and a path that contains a space. Every script change needs a test in `tests/`. Tests use the helpers in `tests/helpers.sh` and a fresh temp folder whose name contains a space and a non-ASCII character.
 
+`evals/` holds behaviour checks: what Claude actually does with the skills. `tests/test-evals.sh` only checks that the cases are complete. The maintainer runs the evals before a release, on macOS or Linux. They call real models and cost usage, so set a limit.
+
+```
+claude plugin eval . --case '<name>' --runs 1 --threshold 0 --scaffold --ablation none --model claude-haiku-5-5 --judge-model claude-haiku-5-5 --no-publish
+claude plugin eval . --tag read --scaffold --ablation none --threshold 0.8 --model claude-haiku-5-5 --judge-model claude-haiku-5-5 --max-cost-usd <limit> --no-publish
+claude plugin eval . --tag record --scaffold --ablation none --threshold 0.8 --model claude-haiku-5-5 --judge-model claude-haiku-5-5 --max-cost-usd <limit> --no-publish --allow-tools Edit "Bash(bash *)"
+```
+
+With two to five graders and three runs, `0.8` forgives one to three stray verdicts per case, so also read which grader failed. Run the `record` cases only from a plain clone outside your home folder (not a worktree): with a Bash grant the sandbox makes the home folder unreadable, scripts included. Make a fresh clone after every commit you want to test (`git clone --branch <branch> <repo> <outside folder>`), or you check the old text. Without a terminal, add `--trust-plugin`.
+
 ## Releasing
 
 Owner only. A release is what users receive: Claude Code offers an update only when the `version` in `.claude-plugin/plugin.json` changes, so ordinary pushes to `main` do not reach users who already have it installed. The version decides *when* an update is offered, not which commit arrives: whoever installs or updates later gets what `main` holds at that moment, under the latest release number, so keep `main` releasable. Never edit the version by hand. Run the release workflow instead:

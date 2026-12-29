@@ -34,3 +34,6 @@ desktop.ini
 *.obj
 *.gcode
 *.bgcode
+
+# Eval results (claude plugin eval)
+evals/results/
