@@ -36,6 +36,16 @@ If the user said how the last version printed and `LOG.md` has no entry for it, 
 
 Before you change an existing model, read Print settings in the project's `README.md` and the printer in `<archive>/docs/printer.md`. If the printer or nozzle differs, name both setups and ask which one the new version is for. If no printer is recorded, say so and ask the same. Do this even if Fusion can't be reached.
 
+## Measured or guessed
+
+Before you build or export a full part, look at the sizes of bought and mating parts that this change relies on (screw length, head, washer, nut, the device it holds). Each one is measured, from a datasheet for that exact part, or a guess. A standard size is a guess: real washers and screws differ from it.
+
+- Ask only about sizes that Requirements in the project's `README.md` doesn't mark as measured or datasheet and that haven't fitted in an earlier print, all in one short message. Write the answers there with their source.
+- Don't call a version ready to print while a guess is open. If the user can't or won't measure, say once what fails if the guess is wrong, mark it `(guess)` in Requirements, and go on. Then it is no longer open.
+- If a joint or a fit has never been printed, and the whole part takes much longer to print than that spot, suggest a small test piece first: only that spot, a few minutes and grams. The user may skip it. A test piece gets its own version number and is exported as part `test`, so nobody takes it for the whole part.
+
+Say this even if Fusion can't be reached.
+
 ## Check the connection first
 
 Make one harmless call: `fusion_mcp_read` with `{"queryType":"document","operation":"open"}`. It lists the open documents.

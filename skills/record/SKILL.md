@@ -41,7 +41,7 @@ Find the project, in this order:
 2. No usable slug in the arguments, and the working directory is inside `<archive>/projects/<slug>/`: that is the project.
 3. Neither: Glob `<archive>/projects/*/README.md`, list the projects and ask which one. No projects: suggest `/dvalin:new` and stop.
 
-**Check the slug before any git command.** It goes on git command lines in step 6, so it must be lowercase kebab-case: only `a-z`, `0-9` and single hyphens, not starting or ending with a hyphen. A folder from an older archive may break it (spaces, quotes, `$`, `*`). Such a project can still be logged with the Edit tool, but skip step 6 for it: say its folder name can't safely go on a git command line, and suggest that the user renames it to kebab-case (they do it, you don't). Then its files can be committed; don't log the print twice.
+**Check the slug before any git command.** It goes on git command lines in step 6, so it must be lowercase kebab-case: only `a-z`, `0-9` and single hyphens, not starting or ending with a hyphen. A folder from an older archive may break it (spaces, quotes, `$`, `*`). Such a project can still be logged with the Edit tool, but skip step 6 for it: say its folder name can't safely go on a git command line, and suggest that the user renames it to kebab-case (they do it, you don't). Don't log the print twice.
 
 Read the project's `README.md` and `LOG.md`, and `<archive>/docs/printer.md`.
 
@@ -59,7 +59,7 @@ Take the version the user named, else the newest exported one; the entry's heade
 
 "ok" is a complete answer. If something went wrong, the user says it in their own words. If the report names no symptom, ask what is wrong. Otherwise ask nothing. **Write it now, before anything else**: before measuring, diagnosing further or planning the next version, also in the middle of a long design conversation. The fields:
 
-- **Changed**: since the previous version ("First version." for the first).
+- **Changed**: since the previous version ("First version." for the first). Start with "Test piece:" if it is one.
 - **Print**: printer model, material, nozzle, layer height, walls, orientation, plate, settings that mattered, time and grams; then OK or FAIL. Printer and nozzle come from what the user said, else from `docs/printer.md`; the rest from this conversation or, for the newest exported version only, the README's Print settings. If those name another printer or nozzle, say so in the reply.
 - **Result**: how it came out, in the user's words. After a failure, add the likely cause.
 - **Next**: what to change in the next version; "Nothing planned." after a plain "ok".
@@ -152,4 +152,4 @@ Only for a slug that passed the check in step 1; otherwise skip this step as des
 
    The `--` path list makes the commit take only these files, even if something else was staged before. The message is in single quotes and uses only the checked slug and the version number, never free text. If the user declines, the edits stay saved.
 4. After a commit, check the remote: `bash "${CLAUDE_PLUGIN_ROOT}/scripts/config.sh" --archive --root '<archive>' get modules.remote`. Only if it prints `true`, offer to push and, if the user agrees, run `git -C '<archive>' push`. If the push fails with `has no upstream branch` or `No configured push destination`, the GitHub backup was never finished: don't retry; suggest `/dvalin:setup`, whose health check offers the missing step. Exit 3 or `false` means no remote: don't push; say `/dvalin:setup` can add one.
-5. If a git command fails: `Operation not permitted` is the sandbox rule above. A Git LFS or identity error: show it in plain words and suggest `/dvalin:setup`, whose health check covers both. A failed push leaves the commit safe here; show the error and stop.
+5. If a git command fails: `Operation not permitted` is the sandbox rule above. A Git LFS or identity error: show it in plain words and suggest `/dvalin:setup`, whose health check covers both. A failed push leaves the commit safe here; show the error.

@@ -701,4 +701,21 @@ for s in 'ask which one the new version is for' 'Write only values that the user
   assert_grep "fusion-modeling keeps: $s" "$s" "$F"
 done
 
+# somebody else's model: ask what the user wants before choosing a tool; measured parts and a test piece before a full print
+for f in "$W" "$N"; do
+  assert_grep "$(basename "$(dirname "$f")"): asks what a borrowed model is for" 'change that model a little, or use it as an idea' "$f"
+done
+for s in 'before you choose a tool' 'unless the user already said which' 'Take no value from it unchecked' 'slicer/<slug>-vN.3mf` and' 'built in Fusion with named parameters' 'no editable design' 'offer again to rebuild'; do
+  assert_grep "workflow mentions $s" "$s" "$W"
+done
+for s in 'first ask' 'wait for the answer' 'source: idea from <URL> (<license>)'; do assert_grep "new mentions $s" "$s" "$N"; done
+assert_grep "record marks a test piece" 'Test piece' "$L"
+case "$(fm "$N" description)" in *'adapt'*) ok "new triggers on adapting a model";; *) bad "new triggers on adapting a model";; esac
+for s in 'Measured or guessed' 'A standard size is a guess' 'Say this even if Fusion' 'Before you build or export a full part' \
+         'a datasheet for that exact part' "doesn't mark as measured or datasheet" 'in one short message' \
+         'ready to print while a guess is open' "can't or won't measure" 'mark it `(guess)`' \
+         'has never been printed' 'much longer to print' 'The user may skip it' 'its own version number' 'part `test`'; do
+  assert_grep "fusion-modeling mentions $s" "$s" "$F"
+done
+
 t_summary

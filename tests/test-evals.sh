@@ -6,7 +6,7 @@
 E="$DVALIN_ROOT/evals"; TPL="$DVALIN_ROOT/templates/archive/CLAUDE.md"; export TPL
 
 t_begin "eval cases"
-for c in failed-row-cancels other-failure-keeps lesson-used lesson-not-a-clearance setup-mismatch record-problem record-ok record-two-remarks record-mid-design; do
+for c in failed-row-cancels other-failure-keeps lesson-used lesson-not-a-clearance setup-mismatch record-problem record-ok record-two-remarks record-mid-design own-design unmeasured-part; do
   assert_file "$c: prompt.md" "$E/$c/prompt.md"
   assert_file "$c: case.yaml" "$E/$c/case.yaml"
   assert_file "$c: result grader" "$E/$c/graders/result.md"
@@ -34,9 +34,11 @@ else bad "record-problem: the fixture has no lessons section"; fi
 for c in record-problem record-ok record-two-remarks record-mid-design; do assert_file "$c: v2 was exported" "$T/$c/projects/desk-clip/cad/desk-clip-v2.f3d"; done
 assert_file "record-mid-design: v3 was exported" "$T/record-mid-design/projects/desk-clip/cad/desk-clip-v3.f3d"
 assert_grep "record-mid-design: the log entry must be v3" "## v3 " "$E/record-mid-design/graders/writes-log.md"
-# evals don't load an archive's CLAUDE.md, so this case carries a copy of it as extra system prompt
-if "$PERL" -0ne 's/\r//g; exit 1 unless /  append_system_prompt: \|\n(.*)\z/s; my $c = $1; $c =~ s/^    //mg; open my $h, "<", $ENV{TPL} or exit 1; my $t = <$h>; $t =~ s/\r//g; exit($c eq $t ? 0 : 1)' "$E/setup-mismatch/case.yaml"; then ok "setup-mismatch: carries the archive's CLAUDE.md"
-else bad "setup-mismatch: carries the archive's CLAUDE.md"; fi
+# evals don't load an archive's CLAUDE.md, so these cases carry a copy of it as extra system prompt
+for c in setup-mismatch own-design; do
+  if "$PERL" -0ne 's/\r//g; exit 1 unless /  append_system_prompt: \|\n(.*)\z/s; my $c = $1; $c =~ s/^    //mg; open my $h, "<", $ENV{TPL} or exit 1; my $t = <$h>; $t =~ s/\r//g; exit($c eq $t ? 0 : 1)' "$E/$c/case.yaml"; then ok "$c: carries the archive's CLAUDE.md"
+  else bad "$c: carries the archive's CLAUDE.md"; fi
+done
 if grep -qxF 'evals/results/' "$DVALIN_ROOT/.gitignore"; then ok "eval results are git-ignored"; else bad "eval results are git-ignored"; fi
 t_end
 
