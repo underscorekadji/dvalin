@@ -10,11 +10,11 @@ allowed-tools:
 
 # Record a print
 
-The user printed a version of a project and wants to record how it went. This is where the project's history builds up, also for users who never use git themselves. Speak plainly, write rather than ask, keep it short, and follow the user's language in the conversation. Files in the archive are written in English unless the user prefers otherwise.
+The user printed a version of a project. Record how it went. Speak plainly, write rather than ask, keep it short, and follow the user's language in the conversation. Files in the archive are written in English unless the user prefers otherwise.
 
 Arguments: $ARGUMENTS
 
-The user may type `/dvalin:record [slug]`, or Claude starts this skill when the user says how a print went. When it is started from plain words there may be no arguments: find the project as step 1 says, and don't ask again what the user already told in this conversation.
+The user may type `/dvalin:record [slug]`. When the skill is started from plain words there may be no arguments: find the project as step 1 says, and don't ask again what the user already told.
 
 ## Rules
 
@@ -33,15 +33,15 @@ The user may type `/dvalin:record [slug]`, or Claude starts this skill when the 
 Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/resolve-root.sh" --verbose`.
 
 - Exit 0 prints `<path><TAB>cwd|pointer`. Say `Archive: <path>`. If the source is `pointer`, this session runs outside the archive: suggest `/add-dir "<path>"` so the file tools can edit the project there without asking each time.
-- Exit 3: say the archive is not set up yet (or was moved, if the message says the saved folder has no `dvalin.json`), and that `/dvalin:setup` sets it up. Stop.
+- Exit 3: say the archive is not set up yet (or was moved, if the message says so), and that `/dvalin:setup` sets it up. Stop.
 
 Find the project, in this order:
 
-1. The arguments above, or the user in this conversation, name a project: use it only if it is a plain folder name (no `/` or `\`, not `.` or `..`) and Glob finds `<archive>/projects/<slug>/README.md`. Otherwise say there is no such project and go on with 2. If the session's working directory is inside a **different** project folder, ask which of the two to log.
+1. The arguments above, or the user in this conversation, name a project: use it only if it is a plain folder name (no `/` or `\`, not `.` or `..`) and Glob finds `<archive>/projects/<slug>/README.md`. Otherwise say there is no such project and go on with 2. If the working directory is inside a **different** project, ask which of the two to log.
 2. No usable slug in the arguments, and the working directory is inside `<archive>/projects/<slug>/`: that is the project.
-3. Neither: Glob `<archive>/projects/*/README.md`, list the projects (slug and title) and ask which one. No projects: suggest `/dvalin:new` and stop.
+3. Neither: Glob `<archive>/projects/*/README.md`, list the projects and ask which one. No projects: suggest `/dvalin:new` and stop.
 
-**Check the slug before any git command.** The slug goes on git command lines in step 6, so it must pass the same rule `new-project.sh` enforces: lowercase kebab-case, only `a-z`, `0-9` and single hyphens, not starting or ending with a hyphen. A project folder from an older archive may have a name that breaks it (spaces, quotes, `$`, `*`). Such a project can still be logged: steps 2–5 edit files with the Edit tool, not the shell. But skip step 6 for it: say its folder name can't safely go on a git command line, and suggest the user renames the folder to a kebab-case name (they rename it, you don't). After that, its files can be committed as in step 6; the LOG entry is already written, so don't log the print twice.
+**Check the slug before any git command.** It goes on git command lines in step 6, so it must be lowercase kebab-case: only `a-z`, `0-9` and single hyphens, not starting or ending with a hyphen. A folder from an older archive may break it (spaces, quotes, `$`, `*`). Such a project can still be logged with the Edit tool, but skip step 6 for it: say its folder name can't safely go on a git command line, and suggest that the user renames it to kebab-case (they do it, you don't). Don't log the print twice.
 
 Read the project's `README.md` and `LOG.md`, and `<archive>/docs/printer.md`.
 
@@ -53,13 +53,13 @@ Glob `<archive>/projects/<slug>/cad/<slug>-v*` and `<archive>/projects/<slug>/ex
 
 Real LOG entries are the `## vN — …` headings **outside** the HTML comment at the top of `LOG.md`.
 
-Take the version the user named, else the newest exported one. The entry's header shows it, so don't ask separately. A second print of a logged version gets a new entry of its own. If the user adds to or corrects a print that is already logged (how the fit feels, a wrong value), that is not a new print: correct only that line, show it, and go to step 5. Ask only if there are no versioned files (suggest v1 if the LOG is empty). Versions exported but never printed need no entry.
+Take the version the user named, else the newest exported one; the entry's header shows it. If several versions were exported since the last logged one and nothing in the conversation says which, ask which one was printed. **A new entry needs a print**: a remark about a model that isn't printed yet is none, and a logged version gets a second entry only when the user printed it again. If the user adds to or corrects a print that is already logged (how the fit feels, a wrong value), correct only that line, show it, and go to step 5. If the entry you just wrote belongs to another version or project, show it, and after a yes remove it, put that README's status and material back, and write it in the right place. No versioned files: ask (suggest v1 if the LOG is empty). Versions exported but never printed need no entry.
 
 ## Step 3: write the entry
 
 "ok" is a complete answer. If something went wrong, the user says it in their own words. If the report names no symptom, ask what is wrong. Otherwise ask nothing. **Write it now, before anything else**: before measuring, diagnosing further or planning the next version, also in the middle of a long design conversation. The fields:
 
-- **Changed**: since the previous version ("First version." for the first).
+- **Changed**: since the previous version ("First version." for the first). Start with "Test piece:" if it is one.
 - **Print**: printer model, material, nozzle, layer height, walls, orientation, plate, settings that mattered, time and grams; then OK or FAIL. Printer and nozzle come from what the user said, else from `docs/printer.md`; the rest from this conversation or, for the newest exported version only, the README's Print settings. If those name another printer or nozzle, say so in the reply.
 - **Result**: how it came out, in the user's words. After a failure, add the likely cause.
 - **Next**: what to change in the next version; "Nothing planned." after a plain "ok".
@@ -77,20 +77,20 @@ The entry has this exact form: `## vN — YYYY-MM-DD` with an em dash and today'
 
 **Result:** Slides onto the rail with no play; the hook holds the 1.2 kg bag.
 
-**Next:** Done.
+**Next:** Nothing planned.
 ```
 
 `(assumed)` stays in the LOG unless the user confirms that value in their own words. **Newest first**: insert the entry below the LOG intro (the title, the intro line and the HTML comment, which stays unchanged), above the first real `## v` entry, with a blank line before and after; with no entries yet, right after the comment's closing `-->`, or at the end of the file if the comment was removed.
 
 ## Step 4: status
 
-`status` in the README front matter is one of `idea`, `designing`, `printing`, `done`, `abandoned`. A logged print usually means `printing` while iterating, `done` only when the user says the part is finished, `abandoned` if the user gives up. Change only the value; the line keeps its trailing comment. If `material:` is empty, fill it with this print's material.
+`status` in the README front matter is one of `idea`, `designing`, `printing`, `done`, `abandoned`. A logged print usually means `printing` while iterating, `done` only when the user says the part is finished, `abandoned` if the user gives up. Keep `done` and `abandoned` unless the user says that the work goes on. If the status changes, say so in the reply. Change only the value; the line keeps its trailing comment. If `material:` is empty, fill it with this print's material.
 
 ## Step 5: the reply, and what carries over to other projects
 
-The record comes first in the reply, in the conversation's language: "Recorded in LOG.md", then the entry in short with every `(assumed)` value, so the user can correct it. Then one question that covers all that needs a yes: the row or the lesson if A or B gives one, and the commit (step 6). Ask it once. Don't repeat it in later replies: the user may care more about the next version. The plan and the questions for that version come after it.
+The record comes first in the reply, in the conversation's language: "Recorded in LOG.md", then the entry in short with every `(assumed)` value, so the user can correct it. Then one question that covers all that needs a yes: the row or the lesson if A or B gives one, and the commit (step 6), whose points 1 and 2 you do first. Ask it once. Don't repeat it in later replies: the user may care more about the next version. The plan and the questions for that version come after it.
 
-After a yes, write the row or the lesson, then commit. If the user corrects the entry, fix it right away and redo the row and the lesson. If the user doubts the cause, drop the lesson.
+A yes counts only when it clearly answers this question: if it could mean the plan, ask. Do only the parts the user agreed to, the row or the lesson before the commit. Before you write a row or a lesson, look at the profile's diff as in step 6: changes that aren't yours need their own yes. If the user corrects the entry, fix it right away and redo the row and the lesson. If the user doubts the cause, drop the lesson.
 
 **A. A calibrated fit.** Only when the user said how a fit feels (two parts that press, slide or drop together, or a test coupon). "ok" is not a description of the fit. If the part has a designed fit and the user said nothing about it, add only one sentence: "Tell me how the fit feels and I can save the clearance."
 
@@ -150,6 +150,6 @@ Only for a slug that passed the check in step 1; otherwise skip this step as des
    git -C '<archive>' commit -m 'record: <slug> v3' -- 'projects/<slug>/LOG.md' 'projects/<slug>/README.md' 'projects/<slug>/cad/<slug>-v3.f3d' 'docs/printer.md'
    ```
 
-   The `--` path list makes the commit take only these files, even if something else was staged before. The message is in single quotes and uses only the checked slug and the version number, never free text. If the user declines, the edits stay saved and uncommitted.
-4. After a commit, check the remote: `bash "${CLAUDE_PLUGIN_ROOT}/scripts/config.sh" --archive --root '<archive>' get modules.remote`. Only if it prints `true`, offer to push and, if the user agrees, run `git -C '<archive>' push`. If the push fails with `has no upstream branch` or `No configured push destination`, the GitHub backup was never finished: don't retry; suggest `/dvalin:setup`, whose health check offers the missing step (for example the first push, `git push -u origin HEAD`). Exit 3 or `false` means no remote: don't push; say `/dvalin:setup` can add one.
-5. If a git command fails: `Operation not permitted` is the sandbox rule above. A Git LFS or identity error: show it in plain words and suggest `/dvalin:setup`, whose health check covers both. A failed push leaves the commit safe on this computer; show the error and stop.
+   The `--` path list makes the commit take only these files, even if something else was staged before. The message is in single quotes and uses only the checked slug and the version number, never free text. If the user declines, the edits stay saved.
+4. After a commit, check the remote: `bash "${CLAUDE_PLUGIN_ROOT}/scripts/config.sh" --archive --root '<archive>' get modules.remote`. Only if it prints `true`, offer to push and, if the user agrees, run `git -C '<archive>' push`. If the push fails with `has no upstream branch` or `No configured push destination`, the GitHub backup was never finished: don't retry; suggest `/dvalin:setup`, whose health check offers the missing step. Exit 3 or `false` means no remote: don't push; say `/dvalin:setup` can add one.
+5. If a git command fails: `Operation not permitted` is the sandbox rule above. A Git LFS or identity error: show it in plain words and suggest `/dvalin:setup`, whose health check covers both. A failed push leaves the commit safe here; show the error.

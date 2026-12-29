@@ -28,10 +28,10 @@ The user keeps their 3D printing projects in a Dvalin archive: one git repositor
 
 ## A model somebody else made
 
-When the user brings a downloaded model ("adapt this", "like this one, but for my watch"), ask one question before you choose a tool: should you change that model a little, or use it as an idea for a part of their own? "Adapt" can mean both, so ask even if the answer looks obvious, and say which one you recommend.
+When the user brings a downloaded model ("adapt this", "like this one, but for my watch"), ask one question before you choose a tool: should you change that model a little, or use it as an idea for a part of their own? "Adapt" can mean both, so ask unless the user already said which or the Brief records it, and say which one you recommend.
 
 - **As an idea:** the part is built in Fusion with named parameters. The downloaded model is only something to look at and to measure. Take no value from it unchecked: its wall thickness, screw seats and slicer settings were chosen for other hardware.
-- **A little change:** for a few holes or one size, when the rest stays as it is. Say that there will be no editable design.
+- **A little change:** for a few holes or one size, when the rest stays as it is. Do it in Bambu Studio, saved as `slicer/<slug>-vN.3mf` and never over the download. Say that there will be no editable design.
 
 If the changes then start to alter the shape (a new opening, a moved seam, a second round of fixes), stop and offer again to rebuild it in Fusion.
 
@@ -43,7 +43,7 @@ If the changes then start to alter the shape (a new opening, a moved seam, a sec
 4. **Slice.** The user slices in Bambu Studio and saves the project as `slicer/<slug>-vN.3mf`.
 5. **Print and record.** The user prints and tells you how it came out; you start the `dvalin:record` skill (the user can also type `/dvalin:record`). It writes the LOG entry (Changed / Print / Result / Next) and the status straight away, then offers what needs a yes: a calibrated row, a lesson, a commit.
 
-**No next version without a record.** Each time the user says how a version printed, start `dvalin:record` before you change the model, also in the middle of a long conversation and also if you loaded it earlier. Remarks such as "the screw doesn't reach" or "make it thinner" about a printed part are a print result.
+**No next version without a record.** Each time the user says how a version printed, start `dvalin:record` before you change the model, also in the middle of a long conversation and also if you loaded it earlier. Remarks such as "the screw doesn't reach" or "make it thinner" about a version they printed are a print result, unless `LOG.md` already has them.
 
 A new version N starts whenever the geometry changes after an export. N matches the LOG entry that describes it. Old versions stay as they are.
 

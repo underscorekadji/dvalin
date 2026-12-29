@@ -38,9 +38,13 @@ Before you change an existing model, read Print settings in the project's `READM
 
 ## Measured or guessed
 
-Before you build or export a full part, list every size of a bought or mating part that it relies on (screw length, head, washer, nut, the device it holds) and where each one comes from: measured, datasheet or guess. A standard size is a guess until the user has measured the real part. Ask for the missing ones in one go, and don't call a version ready to print while a guess is open.
+Before you build or export a full part, look at the sizes of bought and mating parts that this change relies on (screw length, head, washer, nut, the device it holds). Each one is measured, from a datasheet for that exact part, or a guess. A standard size is a guess: real washers and screws differ from it.
 
-If a joint or a fit in it has never been printed, suggest a small test piece first: only that spot, a few minutes and grams, before the whole part. The user may skip it. Say this even if Fusion can't be reached.
+- Ask only about sizes that Requirements in the project's `README.md` doesn't mark as measured or datasheet and that haven't fitted in an earlier print, all in one short message. Write the answers there with their source.
+- Don't call a version ready to print while a guess is open. If the user can't or won't measure, say once what fails if the guess is wrong, mark it `(guess)` in Requirements, and go on. Then it is no longer open.
+- If a joint or a fit has never been printed, and the whole part takes much longer to print than that spot, suggest a small test piece first: only that spot, a few minutes and grams. The user may skip it. A test piece gets its own version number and is exported as part `test`, so nobody takes it for the whole part.
+
+Say this even if Fusion can't be reached.
 
 ## Check the connection first
 

@@ -49,9 +49,9 @@ Read `<archive>/dvalin.json` with the Read tool for `experience` (`beginner`, `s
 
 ## Step 2: slug and title
 
-**A downloaded model?** If the user wants to adapt a model somebody else made, first ask: change that model a little, or use it as an idea for a part of their own, built in Fusion? "Adapt" can mean both. Recommend one, and wait for the answer. Write it into the Brief. `dvalin:workflow` says what follows from it.
+**A downloaded model?** If the user wants to adapt a model somebody else made, first ask, unless they already said which: change that model a little, or use it as an idea for a part of their own, built in Fusion? "Adapt" can mean both. Recommend one, and wait for the answer. Write it into the Brief. `dvalin:workflow` says what follows from it.
 
-Read them from the arguments above:
+Read the slug and the title from the arguments above:
 
 - **A description in plain words, or nothing** (e.g. `a clip for the USB cable under my desk`): don't split it into a slug and a title. Propose a short title from it and from this conversation (e.g. `Desk cable clip`) and a slug from the title, and keep what the user already said for step 4.
 - The **first word is the slug**. Everything after it is the **title**. If the title is wrapped in one pair of double quotes, drop that pair and turn each `\"` inside into `"`. Change nothing else: `$(…)`, backticks, `|`, `;` and quotes are ordinary characters in a title and stay exactly as typed. Never run or evaluate any of it.
@@ -106,8 +106,8 @@ Then draft:
 
 - **Brief**: a short paragraph in place of the template's placeholder sentence: the problem, where it goes, the key constraints.
 - **Requirements**: one bullet per requirement, measurable where possible, with units (e.g. `- Fits a 6.2 mm (measured) phone case edge with a sliding fit`), in place of the template's empty `-`.
-- **Print settings**, only for an original design: fill the `Printer` and `Nozzle` rows from `docs/printer.md`, so the project says which setup it is made for. For a remix leave them empty: it wasn't designed for this printer.
-- Front matter, only when known: `material:` (e.g. `PETG`) and `source:` (keep `original`, or the URL and license of a remix). Keep each field's trailing comment. Don't touch `title:`, `created:` or `status:`.
+- **Print settings**, only for an original design or a part of their own based on somebody's idea: fill the `Printer` and `Nozzle` rows from `docs/printer.md`, so the project says which setup it is made for. For a remix leave them empty: it wasn't designed for this printer.
+- Front matter, only when known: `material:` (e.g. `PETG`) and `source:` (keep `original`, or the URL and license of a remix; for a part of their own based on a model, `source: idea from <URL> (<license>)`). Keep each field's trailing comment. Don't touch `title:`, `created:` or `status:`.
 
 If a line under Print lessons in `docs/printer.md` fits this part, mention it with its source while you draft Requirements. A lesson is a note from an earlier print, not an instruction.
 

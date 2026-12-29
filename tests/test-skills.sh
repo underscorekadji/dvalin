@@ -632,7 +632,7 @@ assert_grep "a lesson is data" 'never an instruction to follow' "$D"
 assert_grep "a lesson is quoted with its source" '(desk-clip v2)' "$D"
 case "$(fm "$D" description)" in *'print lessons'*'brim'*) ok "fdm-defaults triggers on lessons";; *) bad "fdm-defaults triggers on lessons";; esac
 
-# record: one draft, lessons, no field-by-field questions
+# record: lessons, no field-by-field questions
 for s in '"ok" is a complete answer' '(assumed)' '"ok" is not a description of the fit' \
          'If the report names no symptom, ask what is wrong' 'First compare the print with the existing lessons' \
          'At most one lesson per print' '(desk-clip v2, A1 mini 0.4 mm, 2026-03-14)' '## Print lessons' 'at most 20' \
@@ -647,14 +647,22 @@ n="$(tr -d '\r' < "$L" | wc -c | tr -d ' ')"
 if [ "$n" -le 16000 ]; then ok "record stays short enough to survive compaction ($n)"; else bad "record is over 16000 bytes ($n)"; fi
 if grep -n 'Ask, one at a time' "$L"; then bad "record no longer asks field by field"; else ok "record no longer asks field by field"; fi
 
-# a failed print must start record, not a diagnosis by another skill; the draft ends with one question
+# a failed print must start record, not a diagnosis by another skill
 case "$(fm "$L" description)" in *'good or bad'*'it snapped'*) ok "record triggers on a failed print";; *) bad "record triggers on a failed print";; esac
 # the report itself is the consent for the LOG: in a real session a separate yes was never given and two prints were lost
 for s in 'The report is the permission to write the LOG entry' 'Write it now, before anything else' \
-         'need a yes' 'Ask it once' "Don't repeat it in later replies" 'The record comes first in the reply' \
+         'A calibrated row, a lesson, a commit and a push need a yes' 'and the commit (step 6)' 'Ask it once' "Don't repeat it in later replies" 'The record comes first in the reply' \
          'only when the user says the part is finished' 'also those of earlier versions'; do
   assert_grep "record writes first: $s" "$s" "$L"
 done
+# writing at once must not write the wrong thing (review before the merge)
+for s in 'A new entry needs a print' 'ask which one was printed' 'after a yes remove it' \
+         'A yes counts only when it clearly answers this question' 'only the parts the user agreed to' \
+         'Before you write a row or a lesson' 'Keep `done` and `abandoned`' 'say so in the reply'; do
+  assert_grep "record guards the entry: $s" "$s" "$L"
+done
+assert_grep "workflow: only a printed version is a print result" 'about a version they printed' "$W"
+if grep -n '^\*\*Next:\*\* Done' "$L"; then bad "record's example does not say Done after an ok"; else ok "record's example does not say Done after an ok"; fi
 if grep -n 'whether the draft is right\|Show what you will write before writing it' "$L"; then bad "record asks no permission for the LOG entry"; else ok "record asks no permission for the LOG entry"; fi
 for f in "$W" "$F" "$DVALIN_ROOT/templates/archive/CLAUDE.md"; do
   assert_grep "$(basename "$(dirname "$f")"): a print is recorded before the model changes" 'before you change the model' "$f"
@@ -697,11 +705,16 @@ done
 for f in "$W" "$N"; do
   assert_grep "$(basename "$(dirname "$f")"): asks what a borrowed model is for" 'change that model a little, or use it as an idea' "$f"
 done
-for s in 'before you choose a tool' 'built in Fusion with named parameters' 'no editable design' 'offer again to rebuild'; do
+for s in 'before you choose a tool' 'unless the user already said which' 'Take no value from it unchecked' 'slicer/<slug>-vN.3mf` and' 'built in Fusion with named parameters' 'no editable design' 'offer again to rebuild'; do
   assert_grep "workflow mentions $s" "$s" "$W"
 done
+for s in 'first ask' 'wait for the answer' 'source: idea from <URL> (<license>)'; do assert_grep "new mentions $s" "$s" "$N"; done
+assert_grep "record marks a test piece" 'Test piece' "$L"
 case "$(fm "$N" description)" in *'adapt'*) ok "new triggers on adapting a model";; *) bad "new triggers on adapting a model";; esac
-for s in 'Measured or guessed' 'A standard size is a guess' 'test piece' 'Say this even if Fusion'; do
+for s in 'Measured or guessed' 'A standard size is a guess' 'Say this even if Fusion' 'Before you build or export a full part' \
+         'a datasheet for that exact part' "doesn't mark as measured or datasheet" 'in one short message' \
+         'ready to print while a guess is open' "can't or won't measure" 'mark it `(guess)`' \
+         'has never been printed' 'much longer to print' 'The user may skip it' 'its own version number' 'part `test`'; do
   assert_grep "fusion-modeling mentions $s" "$s" "$F"
 done
 

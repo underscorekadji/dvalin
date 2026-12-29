@@ -63,6 +63,7 @@ A two-part clip that holds a cable at the edge of a desk. The halves close with 
 
 | Setting | Value |
 |---------|-------|
+| Printer | A1 mini (v2) |
 | Plate | Textured PEI |
 | Nozzle | 0.4 mm |
 | Layer height | 0.2 mm |
@@ -93,7 +94,7 @@ Iteration journal, newest first. Version numbers match file names in `cad/` and 
 
 **Changed:** Two M3 screws and nuts close the halves.
 
-**Print:** A1 mini, PETG, 0.4 mm nozzle, 0.2 mm layers, 3 walls, Textured PEI, no supports — OK
+**Print:** A1 mini, PETG, 0.4 mm nozzle, 0.2 mm layers, 3 walls, Textured PEI, no supports; 3 h 20 min, 92 g — OK
 
 **Result:** Closes well, but the screw heads press into the plastic.
 
